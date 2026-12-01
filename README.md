@@ -4,7 +4,7 @@
 
 A local-first ebook reader. Forked from Koodo Reader with accounts, cloud sync and membership removed — your library never leaves your machine.
 
-English · [简体中文](./README_cn.md)
+English · [简体中文](./README_cn.md)　·　[How AIreader differs from Koodo Reader / AGPL notes](./DIFFERENCES.en.md)
 
 </div>
 
@@ -83,6 +83,13 @@ yarn electron-builder --win --x64
 
 ## License & upstream
 
-Based on [Koodo Reader](https://github.com/troyeguo/koodo-reader) and distributed under the **GNU Affero General Public License v3.0** — see [LICENSE](./LICENSE).
+Based on [Koodo Reader](https://github.com/troyeguo/koodo-reader) and distributed under the **GNU Affero General Public License v3.0**. The full text is [LICENSE](./LICENSE); the AGPL-3.0 tab on GitHub comes from that file.
 
-Derivative works offered as a service must comply with AGPL-3.0 source-disclosure requirements.
+Modification notice (AGPL §5(a)): accounts, membership, cloud sync and upstream online services were removed in favour of a local folder library and user-configured AI. Dates: 2026-11-27 to 2026-12-01. Modifier: isjie. Modified source: <https://github.com/isjie/AIreader>.
+
+- Binary distribution must include the corresponding source; derivative works must stay under AGPL-3.0 and be marked as modified.
+- If you offer a network service built from this code, users interacting with it must be able to obtain the source (§13).
+- No extra restrictions may be added (§10). Selling is allowed, but not as closed-source software.
+- Koodo Reader's name and logo are upstream trademarks; this project is AIreader and is not an official Koodo Reader release.
+
+For the full kept / removed / changed feature list and the reasoning behind it, see [DIFFERENCES.en.md](./DIFFERENCES.en.md).

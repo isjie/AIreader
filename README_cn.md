@@ -4,7 +4,7 @@
 
 一个专注本地阅读的电子书阅读器。基于 Koodo Reader 改造，移除账号、云同步与会员体系，不上传你的阅读数据。
 
-[English](./README.md) · 简体中文
+[English](./README.md) · 简体中文　·　[与 Koodo Reader 的功能差异 / AGPL 说明](./DIFFERENCES.md)
 
 </div>
 
@@ -83,6 +83,14 @@ yarn electron-builder --win --x64
 
 ## 许可与来源
 
-本项目基于 [Koodo Reader](https://github.com/troyeguo/koodo-reader) 改造，遵循 **GNU Affero General Public License v3.0**，详见 [LICENSE](./LICENSE)。
+本项目基于 [Koodo Reader](https://github.com/troyeguo/koodo-reader) 改造，按 **GNU Affero General Public License v3.0** 分发，许可证全文见 [LICENSE](./LICENSE)，仓库页面的 AGPL-3.0 标签即来自该文件。
 
-如果基于本项目二次开发并对外提供服务，请遵守 AGPL-3.0 关于源码公开的条款。
+按 AGPL 第 5(a) 条标注修改：移除了账号、会员、云同步与官方在线服务，改为纯本地书库和用户自配 AI 服务；修改日期 2026-11-27 至 2026-12-01，修改者 isjie；修改版源码为 <https://github.com/isjie/AIreader>。
+
+- 分发二进制时必须同时提供对应源码；继续修改必须保持 AGPL-3.0 并标注修改。
+- 若把修改版包装成网络服务对外提供，须向交互用户提供源码获取途径（第 13 节）。
+- 用户协议不得追加限制，不得剥夺 AGPL 赋予的修改与再分发权（第 10 节）。
+- AGPL 不禁止收费，但无法在闭源前提下销售，用户仍须拿到源码。
+- 名称与 Logo 属于上游商标，本项目已更名为 AIreader，请勿冒充官方版本。
+
+完整的功能保留 / 移除 / 改造清单与原因见 [DIFFERENCES.md](./DIFFERENCES.md)。
