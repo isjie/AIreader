@@ -24,10 +24,11 @@
 2. [Get the app](#2-get-the-app)
 3. [Screenshots](#3-screenshots)
 4. [Features](#4-features)
-5. [Privacy](#5-privacy)
-6. [Build from source](#6-build-from-source)
-7. [License & upstream](#7-license--upstream)
-8. [Support this project](#8-support-this-project)
+5. [What was removed](#5-what-was-removed)
+6. [Privacy](#6-privacy)
+7. [Build from source](#7-build-from-source)
+8. [License & upstream](#8-license--upstream)
+9. [Support this project](#9-support-this-project)
 
 ---
 
@@ -76,7 +77,29 @@ Unzip and double-click `AIreader.exe`. Books, notes and settings stay in your lo
 | AI | Supply your own model API and key in settings for AI translation, summarization and dictionary lookup. A free Microsoft translation endpoint is also available |
 | Plugins | Built-in translation and dictionary plugins, with support for external MDX dictionaries and custom plugins |
 
-## 5. Privacy
+## 5. What was removed
+
+The following capabilities exist in upstream Koodo Reader but have been removed from AIreader outright — they are not hidden behind a toggle:
+
+| Category | Removed | Replacement |
+|:---|:---|:---|
+| Accounts & membership | Login / registration, OAuth, redeem codes, Pro subscription, account settings page | No account needed; every local feature works directly |
+| Paywall | Pro upgrade dialogs, trial / renewal notices, TTS quota purchases, `Please upgrade to Pro` gates | No gates |
+| Cloud sync | 17 cloud / network drives, WebDAV, S3, sync settings page | No sync; the library comes from local folder scans |
+| Official online services | Online translation, AI assistant / dictionary / voice / OCR, metadata service | Microsoft free translation endpoint + user-configured models |
+| Server & egress | OPDS server, Discord RPC, network proxy settings, in-app updater | None; releases go through Releases / cloud drive |
+| Network patch | Forced DNS mapping for upstream domains and calls to those domains | Removed — zero upstream calls |
+| Redundant import paths | Single-file import, drag & drop, URL import, auto-import dialog | "Add local folder + scan" only |
+| Sorting | Sorting UI and the full sort configuration | Fixed order: recent books first, then by key |
+| Duplicated UI | Separate dictionary settings page, duplicate "All books" label | Dictionary features live in the plugin page and lookup popup |
+| Bundled resources | Bundled fonts (~526 MB), 11 bundled MDX dictionaries (~188 MB) and dead import code | System fonts; users import their own dictionaries |
+| Dedup rule | md5 content deduplication | Path-based identity — identical content at different paths can coexist |
+| Release scope | Mobile app, hosted web service, cloud publishing CI | Desktop source only |
+
+> [!IMPORTANT]
+> These removals are architectural: directories, settings pages and call chains are gone, not switched off. For the reasoning behind each item and migration notes, see [DIFFERENCES.en.md](./DIFFERENCES.en.md) sections 6 and 11.
+
+## 6. Privacy
 
 - No accounts, no cloud sync, no membership checks. Books, notes and settings all stay local.
 - No third-party trackers.
@@ -86,7 +109,7 @@ Unzip and double-click `AIreader.exe`. Books, notes and settings stay in your lo
 > [!IMPORTANT]
 > For the exact data boundaries and a full account of what was kept, removed or reworked, see [DIFFERENCES.en.md](./DIFFERENCES.en.md).
 
-## 6. Build from source
+## 7. Build from source
 
 Requires Node.js ≥ 22.12 and Yarn.
 
@@ -111,7 +134,7 @@ yarn build
 yarn electron-builder --win --x64
 ```
 
-## 7. License & upstream
+## 8. License & upstream
 
 Based on [Koodo Reader](https://github.com/troyeguo/koodo-reader) and distributed under the **GNU Affero General Public License v3.0**. The full text is [LICENSE](./LICENSE); the AGPL-3.0 tab on GitHub comes from that file.
 
@@ -124,7 +147,7 @@ Based on [Koodo Reader](https://github.com/troyeguo/koodo-reader) and distribute
 - No extra restrictions may be added (§10). Selling is allowed, but not as closed-source software.
 - Koodo Reader's name and logo are upstream trademarks; this project is AIreader and is not an official Koodo Reader release.
 
-## 8. Support this project
+## 9. Support this project
 
 If AIreader is useful to you, you can support its maintenance through the WeChat reward code below. Contributions are entirely voluntary — no feature is gated behind them.
 
