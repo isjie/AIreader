@@ -25,6 +25,11 @@ const makeTempDir = async () => {
   return dir;
 };
 
+// Build an absolute path with a directory prefix in a platform-neutral way.
+// The production code relies on path.basename, so tests must use the host
+// platform's own separator instead of a hardcoded Windows path.
+const inDictDir = (name: string) => path.join(path.sep, "dicts", name);
+
 const u32 = (value: number) => {
   const buffer = Buffer.alloc(4);
   buffer.writeUInt32BE(value, 0);
@@ -248,7 +253,7 @@ describe("dictionary helper functions", () => {
   });
 
   it("recognizes dictzip dictionary files", () => {
-    const file = _internal.classifyFile("C:\\dicts\\My Dict.dict.dz");
+    const file = _internal.classifyFile(inDictDir("My Dict.dict.dz"));
     expect(file.isDictZip).toBe(true);
     expect(file.stem).toBe("my dict");
     expect(file.extension).toBe("dz");
@@ -256,10 +261,10 @@ describe("dictionary helper functions", () => {
 
   it("groups StarDict companion files under one stem", () => {
     const { bundles, orphans } = _internal.groupBundlesByStem([
-      "C:\\dicts\\demo.ifo",
-      "C:\\dicts\\demo.idx",
-      "C:\\dicts\\demo.dict.dz",
-      "C:\\dicts\\demo.syn",
+      inDictDir("demo.ifo"),
+      inDictDir("demo.idx"),
+      inDictDir("demo.dict.dz"),
+      inDictDir("demo.syn"),
     ]);
     expect(orphans).toHaveLength(0);
     expect(bundles).toHaveLength(1);
@@ -268,7 +273,7 @@ describe("dictionary helper functions", () => {
   });
 
   it("recognizes a gzipped StarDict index", () => {
-    const file = _internal.classifyFile("C:\\dicts\\demo.idx.gz");
+    const file = _internal.classifyFile(inDictDir("demo.idx.gz"));
     expect(file.isIdxGzip).toBe(true);
     expect(file.stem).toBe("demo");
     expect(file.extension).toBe("gz");
@@ -276,9 +281,9 @@ describe("dictionary helper functions", () => {
 
   it("groups a StarDict bundle whose index is gzipped", () => {
     const { bundles, orphans } = _internal.groupBundlesByStem([
-      "C:\\dicts\\demo.ifo",
-      "C:\\dicts\\demo.idx.gz",
-      "C:\\dicts\\demo.dict.dz",
+      inDictDir("demo.ifo"),
+      inDictDir("demo.idx.gz"),
+      inDictDir("demo.dict.dz"),
     ]);
     expect(orphans).toHaveLength(0);
     expect(bundles).toHaveLength(1);
