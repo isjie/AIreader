@@ -10,7 +10,11 @@ permissions:
 
 jobs:
   release:
-    runs-on: windows-latest
+    # windows-latest (Windows 2025) ships VS 18, which node-gyp 11 cannot
+    # detect; better-sqlite3 then fails to build. Windows 2022 has VS 2022.
+    runs-on: windows-2022
+    env:
+      npm_config_msvs_version: "2022"
     steps:
       - uses: actions/checkout@v4
 
