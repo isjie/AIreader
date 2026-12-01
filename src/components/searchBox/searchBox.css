@@ -1,0 +1,49 @@
+/* Home command bar search field, kept at the Fluent control height so it
+ * lines up with the sort icon button and the import split button. */
+.header-search-box {
+  width: calc(100% - 20px);
+  height: var(--fluent-control-height);
+  border: 1px solid var(--fluent-control-stroke);
+  border-bottom-color: var(--fluent-stroke-strong);
+  border-radius: var(--fluent-radius);
+  background: var(--fluent-control-fill);
+  outline: none;
+  font-size: 14px;
+  padding: 0px;
+  padding-left: 14px;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+.header-search-box:focus {
+  border-bottom: 2px solid var(--fluent-accent);
+  background: var(--fluent-solid-bg);
+}
+.header-search-box::placeholder {
+  font-size: 14px;
+  line-height: var(--fluent-control-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  width: calc(100% - 40px);
+}
+.header-search-icon {
+  font-size: 18px;
+  display: inline-block;
+  opacity: 0.6;
+  cursor: pointer;
+}
+.header-search-text {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  font-size: 15px;
+  display: inline-block;
+  width: 40px;
+  height: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.header-search-text:hover {
+  border-radius: var(--fluent-radius);
+}

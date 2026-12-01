@@ -1,0 +1,229 @@
+/* Unified theme for the imperative vex dialogs.
+ *
+ * vex is still used for a few promise-based prompts, but its vendored
+ * "wireframe" theme predates the application design tokens. This theme is the
+ * single visual source for those dialogs: colors, borders, radius and shadows
+ * all come from ui.css, so confirmations, prompts and plugin forms render
+ * exactly like the React .ui-dialog-panel (Windows 11 ContentDialog).
+ */
+
+/* vex.min.css only pins .vex to the viewport (no flexbox). Make the host a
+ * flex container so .vex-content with `margin: auto` centers on both axes.
+ * `margin: auto` (rather than align-items:center) keeps tall content
+ * reachable: when it overflows, the auto margins collapse to 0 instead of
+ * clipping the top of the dialog. */
+.vex.vex-theme-app {
+  display: flex;
+  padding: 32px 16px;
+  color: var(--text-color);
+  font-family: var(--fluent-font-ui);
+}
+
+/* Same policy as .ui-overlay in ui.css: transparent hit layer, no dimming
+ * scrim, so the native caption buttons never glare over a darkened page. */
+.vex.vex-theme-app .vex-overlay {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.vex.vex-theme-app .vex-overlay.no-overlay,
+.vex.vex-theme-app.no-overlay .vex-overlay {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.vex.vex-theme-app .vex-content {
+  position: relative;
+  width: min(520px, 100%);
+  max-width: 100%;
+  max-height: calc(100vh - var(--dialog-safe-top) - 64px);
+  overflow-y: auto;
+  margin: auto;
+  padding: 24px 28px 20px;
+  border: 1px solid var(--fluent-stroke);
+  border-radius: var(--fluent-radius-xl);
+  background: var(--fluent-acrylic-strong);
+  backdrop-filter: var(--fluent-acrylic-blur);
+  color: var(--text-color);
+  font-size: 14px;
+  line-height: 1.7;
+  box-shadow: var(--fluent-shadow-dialog);
+  animation: vex-fadein 0.18s ease-out;
+}
+
+.vex.vex-theme-app .vex-content.custom-confirm-width {
+  width: min(580px, 100%);
+}
+
+.vex.vex-theme-app.vex-closing .vex-content,
+.vex.vex-theme-app .vex-content.vex-closing {
+  animation: vex-fadeout 0.15s ease-in forwards;
+}
+
+.vex.vex-theme-app .vex-dialog-form {
+  margin: 0;
+}
+
+.vex.vex-theme-app .vex-dialog-form .vex-dialog-message {
+  margin: 0 0 18px;
+  color: inherit;
+}
+
+.vex.vex-theme-app .vex-dialog-form .vex-dialog-message b,
+.vex.vex-theme-app .vex-dialog-form .vex-dialog-message strong {
+  font-weight: 600;
+  color: var(--ui-warning);
+}
+
+.vex.vex-theme-app .vex-dialog-form .vex-dialog-input {
+  margin: 0;
+}
+
+.vex.vex-theme-app .vex-dialog-form .vex-dialog-input input,
+.vex.vex-theme-app .vex-dialog-form .vex-dialog-input select,
+.vex.vex-theme-app .vex-dialog-form .vex-dialog-input textarea {
+  width: 100%;
+  min-height: var(--fluent-control-height);
+  margin: 0 0 10px;
+  padding: 0 11px;
+  box-sizing: border-box;
+  border: 1px solid var(--fluent-control-stroke);
+  border-bottom-color: var(--fluent-stroke-strong);
+  border-radius: var(--fluent-radius);
+  background: var(--fluent-control-fill);
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.vex.vex-theme-app .vex-dialog-form .vex-dialog-input textarea {
+  min-height: 180px;
+  padding: 8px 11px;
+  resize: vertical;
+}
+
+.vex.vex-theme-app .vex-dialog-form .vex-dialog-input input::placeholder,
+.vex.vex-theme-app .vex-dialog-form .vex-dialog-input textarea::placeholder {
+  color: var(--fluent-text-tertiary);
+}
+
+.vex.vex-theme-app .vex-dialog-form .vex-dialog-input input:focus,
+.vex.vex-theme-app .vex-dialog-form .vex-dialog-input select:focus,
+.vex.vex-theme-app .vex-dialog-form .vex-dialog-input textarea:focus {
+  border-bottom: 2px solid var(--fluent-accent);
+  background: var(--fluent-solid-bg);
+  box-shadow: none;
+}
+
+.vex.vex-theme-app .vex-dialog-form .vex-dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.vex.vex-theme-app .vex-dialog-form .vex-dialog-buttons::after {
+  display: none;
+}
+
+.vex.vex-theme-app .vex-dialog-button {
+  float: none;
+  min-width: 72px;
+  height: var(--fluent-control-height);
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--fluent-control-stroke);
+  border-radius: var(--fluent-radius);
+  background: var(--fluent-control-fill);
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.vex.vex-theme-app .vex-dialog-button:hover {
+  background: var(--fluent-control-hover);
+}
+
+.vex.vex-theme-app .vex-dialog-button.vex-dialog-button-primary {
+  border-color: transparent;
+  background: var(--fluent-accent);
+  color: var(--fluent-on-accent);
+}
+
+.vex.vex-theme-app .vex-dialog-button.vex-dialog-button-primary:hover {
+  background: var(--fluent-accent-hover);
+}
+
+.vex.vex-theme-app .vex-dialog-button.vex-dialog-button-secondary {
+  border-color: var(--fluent-control-stroke);
+  background: var(--fluent-control-fill);
+  color: var(--text-color);
+}
+
+.vex.vex-theme-app .vex-dialog-button.vex-dialog-button-secondary:hover {
+  background: var(--fluent-control-hover);
+}
+
+.vex.vex-theme-app .vex-dialog-button.vex-last {
+  margin-left: 0;
+}
+
+.vex.vex-theme-app .vex-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--fluent-radius);
+  background: transparent;
+  color: var(--ui-text-muted);
+  cursor: pointer;
+}
+
+.vex.vex-theme-app .vex-close:hover {
+  background: var(--fluent-control-hover);
+  color: var(--fluent-text-primary);
+}
+
+.vex.vex-theme-app .vex-close::before {
+  position: static;
+  width: auto;
+  height: auto;
+  font-size: 16px;
+  line-height: 1;
+  color: inherit;
+}
+
+.vex.vex-theme-app .vex-loading-spinner {
+  background: var(--fluent-layer-2);
+  box-shadow: var(--fluent-shadow-flyout);
+}
+
+@media (max-width: 600px) {
+  .vex.vex-theme-app {
+    padding: 16px;
+  }
+
+  .vex.vex-theme-app .vex-content {
+    width: 100%;
+    max-height: calc(100vh - var(--dialog-safe-top) - 32px);
+    padding: 20px;
+  }
+
+  .vex.vex-theme-app .vex-dialog-form .vex-dialog-buttons {
+    flex-wrap: wrap;
+  }
+}

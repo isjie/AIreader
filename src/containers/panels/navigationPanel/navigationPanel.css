@@ -1,0 +1,315 @@
+.navigation-header {
+  position: fixed;
+  width: 299px;
+  height: var(--navigation-header-height);
+  opacity: 1;
+  z-index: 10;
+  overflow-x: hidden;
+}
+.book-cover {
+  float: left;
+  width: 91px;
+  height: 118px;
+  position: relative;
+  left: 12px;
+  top: 14px;
+}
+/* .book-title-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+} */
+.book-title {
+  height: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 15px;
+  opacity: 1;
+  width: 150px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  height: 30px;
+  position: absolute;
+  left: 30px;
+  top: 20px;
+  position: relative;
+}
+.book-arthur {
+  height: 30px;
+  font-size: 15px;
+  line-height: 15px;
+  opacity: 1;
+  width: 150px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  height: 30px;
+  position: absolute;
+  left: 30px;
+  top: 10px;
+  position: relative;
+}
+
+.reading-duration {
+  position: absolute;
+  left: 120px;
+  top: 60px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.book-content-title {
+  line-height: 27px;
+  opacity: 1;
+  cursor: pointer;
+  width: 23%;
+  overflow-x: hidden;
+  text-align: center;
+  margin: 1% 1%;
+}
+.book-bookmark-title {
+  line-height: 20px;
+  opacity: 1;
+  cursor: pointer;
+  max-width: 25%;
+  overflow-x: hidden;
+  text-align: center;
+  margin: 1% 1%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 5px;
+}
+.navigation-body-parent {
+  position: absolute;
+  top: var(--navigation-header-height);
+  overflow: hidden;
+  width: 100%;
+  height: calc(100% - var(--navigation-header-height));
+}
+.navigation-body {
+  width: 100%;
+  height: 100%;
+
+  overflow-y: scroll;
+  z-index: 0;
+  overflow-x: hidden;
+  /* Scrollbar visuals come from the global definition in styles/ui.css.
+   * The previous local rules made the thumb transparent by default and a
+   * 4.5%-alpha sliver on hover — the "scrollbar keeps disappearing" bug. */
+}
+.navigation-panel-empty-bookmark {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 15px;
+  line-height: 60px;
+}
+.navigation-navigation {
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+}
+.navigation-panel {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 299px;
+  height: 100%;
+  opacity: 1;
+  z-index: 10;
+  animation: fade-left 0.2s ease-in-out 0s 1;
+  /* 书籍信息 + 搜索框 + 标签栏的总高度。标签栏锚定在头部底部，
+   * 调整此值即可整体改变标签栏与搜索框之间的留白。 */
+  --navigation-header-height: 193px;
+  /* Reader-side controls never sit on Fluent layers: the panel renders on
+   * the reading-theme surface (locked nav) or the app-skin surface
+   * (unlocked), so the --fluent-control-* tokens tuned for app layers do
+   * not apply here. Neutral translucent fills with inherited text colour
+   * stay readable on both surfaces. */
+  --reader-control-fill: rgba(127, 127, 127, 0.16);
+  --reader-control-fill-active: rgba(127, 127, 127, 0.24);
+  --reader-control-stroke: rgba(127, 127, 127, 0.32);
+  /* The panel is painted with the reading-theme colour, which can match the
+   * page behind it (e.g. white on white). A soft neutral shadow keeps the
+   * floating panel's edge visible without depending on the app skin. */
+  box-shadow: 4px 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+/* Shared inline search field for the reader's left panel: TOC search and
+ * bookmark/note/highlight filtering all use this single definition. It is
+ * transparent so it takes the reading-theme surface, and inherits the
+ * panel's text colour (otherwise the UA dark-scheme default paints a black
+ * box on a light reading-theme panel). */
+.book-panel-search-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: transparent;
+  color: inherit;
+}
+.book-panel-search-input::placeholder {
+  color: inherit;
+  opacity: 0.55;
+}
+
+/* Contextual override of the shared search field: the header keeps its
+ * Fluent skin, the reader copy follows the reading-theme surface. */
+.navigation-panel .header-search-box {
+  background: var(--reader-control-fill);
+  border-color: var(--reader-control-stroke);
+  color: inherit;
+}
+.navigation-panel .header-search-box:focus {
+  background: var(--reader-control-fill-active);
+  border-bottom-color: var(--fluent-accent);
+}
+.navigation-panel .header-search-box::placeholder {
+  color: inherit;
+  opacity: 0.55;
+}
+.navigation-search-box {
+  position: absolute;
+  left: 115px;
+  top: 90px;
+}
+/* In-book search header. This block previously reused the home header's
+ * .header-search-container (a fixed 220px flex item), which left the input
+ * short and flush against the panel edge with the title and close button
+ * anchored to three different widths. It has its own full-width layout now,
+ * sharing the panel's 15px gutter. */
+.nav-search-container {
+  padding: 0 15px;
+}
+.nav-search-container .navigation-search-title {
+  width: auto;
+  height: 38px;
+  margin: 6px 10px 13px;
+}
+.navigation-search-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: calc(100% - 44px);
+  height: 38px;
+  font-size: 15px;
+  margin: 6px 22px;
+  font-weight: 500;
+}
+.nav-close-icon {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  font-size: 20px;
+  transition: 0.1s;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-close-icon:hover {
+  border-radius: 50%;
+}
+.nav-search-list {
+  position: absolute;
+  padding: 10px;
+  top: 110px;
+  font-size: 15px;
+  height: calc(100vh - 170px);
+  overflow-y: scroll;
+  width: calc(100% - 20px);
+}
+.nav-search-list-item {
+  padding: 8px;
+  cursor: pointer;
+  word-break: break-all;
+  word-wrap: break-word;
+}
+.nav-search-total {
+  padding: 4px 8px 8px;
+  font-size: 14px;
+  opacity: 0.7;
+  font-weight: 500;
+}
+.content-search-text {
+  color: red !important;
+  font-weight: 600 !important;
+}
+.nav-search-page {
+  position: absolute;
+  left: 40px;
+  bottom: 7px;
+  display: flex;
+  justify-content: space-around;
+  width: calc(100% - 80px);
+  margin-top: 10px;
+}
+.nav-lock-icon {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  font-size: 20px;
+  opacity: 0.3;
+  margin: 10px;
+  cursor: pointer;
+  font-size: 20px;
+  display: inline-block;
+}
+.nav-search-group {
+  margin-bottom: 6px;
+}
+.nav-search-group-title {
+  display: flex;
+  align-items: center;
+  padding: 6px 4px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s ease;
+}
+.nav-search-group-title:hover {
+  background: var(--color-hover, rgba(128, 128, 128, 0.12));
+}
+.nav-search-group-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 15px;
+  margin-left: 10px;
+  line-height: 20px;
+}
+.nav-search-group-count {
+  margin-left: 6px;
+  opacity: 0.8;
+}
+.nav-search-group-items {
+  list-style: none;
+  padding: 0 0 0 10px;
+  margin: 2px 0 0;
+}
+.nav-search-list-item-active {
+  background: var(--color-hover, rgba(128, 128, 128, 0.05));
+  border-left: 3px solid var(--color-theme-color, #0067c0);
+  padding-left: 5px;
+}
+
+.book-bookmark-title[aria-selected="true"] {
+  border-bottom: 2px solid rgba(var(--accent-rgb), 1);
+}
+
+.ui-segmented-item.book-bookmark-title {
+  min-width: 0;
+  height: 28px;
+  padding: 0 6px;
+  font-size: 13px;
+}

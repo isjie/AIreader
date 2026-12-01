@@ -1,0 +1,245 @@
+.ebook-viewer {
+  overflow-y: scroll;
+  z-index: 5;
+}
+.viewer {
+  height: 100%;
+}
+.reader-window-drag-region {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  z-index: 4;
+  -webkit-app-region: drag;
+}
+.navigation-panel-container,
+.setting-panel-container {
+  -webkit-app-region: no-drag;
+}
+/* 底部工具栏（readerBottomToolbar 仍用 reader-quick-buttons 类）
+ * 整体不可拖拽，保证按钮可点。 */
+.reader-quick-buttons,
+.reader-quick-buttons * {
+  -webkit-app-region: no-drag;
+}
+/* 顶栏右组（快捷动作 + 窗口控制）整体不可拖拽，保证按钮可点；
+ * 其余顶栏区域保留给窗口拖拽（见 component.tsx 的 DRAG_REGION）。 */
+.reader-top-toolbar-right,
+.reader-top-toolbar-right * {
+  -webkit-app-region: no-drag;
+}
+/* 顶栏图标按钮（左右两组）一律不可收缩：flex 行里空间不足时只让
+ * 阅读时长文字收缩，图标保持 50px 节距，绝不叠置——此前只有右组
+ * 声明了 flex:none，窄窗口下左组三个按钮被压扁挤在一起。 */
+.reader-top-toolbar .reader-setting-icon-container {
+  flex: none;
+}
+/* 顶栏内层图标 span 的遗留盒模型（width:50px + padding:15px，
+ * 实际 96px，远超 50px 按钮）只在全屏双页快捷区有意义；顶栏里
+ * 图标由 flex 居中，恢复自然尺寸，glyph 不再横向溢出按钮本体。 */
+.reader-top-toolbar .reader-setting-icon {
+  margin: 0;
+  padding: 0;
+  width: auto;
+}
+/* 极窄阅读窗口的密度降级：先收时长（≤1000px display:none，见下），
+ * 再把图标按钮从 50px 收到 40px / 36px，保证左组（退出/书签/全屏）
+ * 与右组（动作 + 窗口控制）在最小窗口宽度下仍互不接触。 */
+@media screen and (max-width: 640px) {
+  .reader-top-toolbar .reader-setting-icon-container {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media screen and (max-width: 520px) {
+  .reader-top-toolbar .reader-setting-icon-container {
+    width: 36px;
+    height: 36px;
+  }
+}
+/* ≤460px：右组剩余内容（3 图标 + 138px 窗口控制）已贴近行宽下限，
+ * 再容纳辅助对话框入口（翻译/伴读/页面缩放/PDF 裁切/PDF 转换，
+ * 统一挂 .reader-toolbar-optional）必然被 overflow 从中间裁半截。
+ * 与其留下半截不可点的图标，不如整只隐藏（渐进披露：窗口放宽即
+ * 恢复；这些对话框在极窄窗口本就难以操作）。朗读/AI 助手/菜单
+ * 三个核心入口在所有宽度保留。 */
+@media screen and (max-width: 460px) {
+  .reader-top-toolbar .reader-toolbar-optional {
+    display: none;
+  }
+}
+.view-area {
+  height: 100%;
+  touch-action: none;
+  position: relative;
+}
+
+@keyframes fade-right {
+  0% {
+    transform: translateX(200px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-left {
+  0% {
+    transform: translateX(-200px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0px);
+    opacity: 1;
+  }
+}
+
+.panel-icon {
+  color: inherit;
+  font-size: 18px;
+  opacity: 0.9;
+}
+.left-panel {
+  width: 40px;
+  height: 40%;
+  position: absolute;
+  left: 0px;
+  top: calc(50vh - 20%);
+  background-color: var(--ui-surface-strong);
+  border-bottom-right-radius: 20px;
+  border-top-right-radius: 20px;
+  z-index: 10;
+  opacity: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+.right-panel {
+  width: 40px;
+  height: 40%;
+  position: absolute;
+  right: 0px;
+  top: calc(50vh - 20%);
+  background-color: var(--ui-surface-strong);
+  border-bottom-left-radius: 20px;
+  border-top-left-radius: 20px;
+  z-index: 10;
+  opacity: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+.setting-panel-container {
+  width: 299px;
+  height: 100vh;
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  transition: transform 0.5s ease;
+  z-index: 15;
+}
+.navigation-panel-container {
+  width: 299px;
+  height: 100vh;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  transition: transform 0.5s ease;
+  z-index: 15;
+}
+.view-area-page {
+  position: absolute;
+  left: 0px;
+  right: 0px;
+  top: 28px;
+  bottom: 25px;
+  /* width: calc(100% - 100px);
+  height: calc(100% - 100px); */
+  z-index: 5;
+  user-select: text;
+}
+.reader-setting-icon {
+  margin: 8px;
+  opacity: 0.9;
+  width: 50px;
+  padding: 15px;
+}
+.text-to-speech-icon {
+  font-size: 22px;
+  margin-right: 10px;
+}
+.reader-setting-icon-container {
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+  line-height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  float: right;
+}
+.reader-setting-icon-container:hover {
+  border-radius: 50%;
+  background-color: var(--ui-hover);
+}
+.reader-setting-dialog-anchor {
+  position: absolute;
+  top: 50px;
+  z-index: 5;
+  left: clamp(
+    8px,
+    calc(
+      var(--reader-dialog-anchor-x, 50%) - var(--reader-dialog-width, 280px) / 2
+    ),
+    calc(100% - var(--reader-dialog-width, 280px) - 8px)
+  );
+  transition: left 0.2s ease;
+  animation: reader-setting-dialog-appear 0.12s ease-out;
+}
+.reader-setting-dialog-anchor .sort-dialog-container {
+  position: static;
+  animation: none;
+  box-sizing: border-box;
+  max-width: calc(100vw - 16px);
+}
+@keyframes reader-setting-dialog-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.header-container,
+.footer-container {
+  transition: opacity 0.3s ease;
+}
+.viewer.quick-buttons-shown .header-container,
+.viewer.quick-buttons-shown .footer-container {
+  opacity: 0;
+}
+
+@media screen and (max-width: 1000px) {
+  .reader-top-toolbar-time {
+    display: none !important;
+  }
+}
+/* 极窄阅读窗口：先收时长（上），再裁右组溢出（兜底，flex 行布局
+ * 本身已保证左右两组不相叠）。 */
+@media screen and (max-width: 700px) {
+  .reader-top-toolbar-right {
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,19 @@
+.note-list-container-parent {
+  position: absolute;
+  top: calc(75px + var(--menu-bar-height));
+  left: calc(var(--sidebar-width) + var(--content-gutter));
+  width: calc(100% - var(--sidebar-width) - var(--content-gutter));
+  height: calc(100% - 75px - var(--menu-bar-height));
+  overflow: hidden;
+}
+.note-list-filter-label {
+  font-size: 15px;
+  font-weight: 500;
+  margin-right: 10px;
+}
+.note-list-header {
+  display: flex;
+  /* align-items: center; */
+  justify-content: space-between;
+  padding: 10px;
+}

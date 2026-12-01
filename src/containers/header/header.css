@@ -1,0 +1,29 @@
+/* Home command bar: one Fluent toolbar row below the app menu bar.
+ *
+ * Layout is a plain flex row hosting the search field on the left. Book
+ * import / folder management now lives in the library toolbar and the
+ * folder grid, and sorting has been removed, so this bar no longer needs
+ * right-hand actions or an overflow-visible flyout anchor. Its height
+ * matches the book lists' `top: 75px + menu bar` anchor exactly, so the
+ * bar ends right where the grid begins.
+ */
+.header {
+  position: absolute;
+  top: var(--menu-bar-height);
+  left: 190px;
+  right: 0;
+  height: 75px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 0 25px 0 40px;
+  background: var(--fluent-mica);
+  backdrop-filter: var(--fluent-acrylic-blur);
+  border-bottom: 1px solid var(--fluent-divider);
+  z-index: 2;
+}
+
+.header-search-container {
+  width: 220px;
+  flex: none;
+}

@@ -1,0 +1,139 @@
+.font-setting-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 25px 20px 25px;
+}
+
+.font-setting-item {
+  width: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  background: var(--color-card-bg, rgba(128, 128, 128, 0.08));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 5px;
+  transition:
+    border-color 0.15s,
+    transform 0.1s;
+}
+
+.font-setting-item:hover {
+  transform: scale(1.04);
+}
+
+.font-setting-item.active-font-item {
+  border-color: var(--color-theme-color, #0067c0);
+}
+
+.font-setting-badge {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 10px;
+  padding: 2px 5px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.font-setting-label {
+  font-size: 13px;
+  opacity: 0.85;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.font-setting-type {
+  font-size: 12px;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.font-setting-delete {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+  line-height: 1;
+}
+
+.font-setting-item:hover .font-setting-delete {
+  opacity: 1;
+}
+
+
+
+.font-setting-actions {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.font-setting-action-btn {
+  cursor: pointer;
+  position: static;
+}
+
+.ui-dialog-panel.font-preview-content {
+  max-width: min(640px, 88vw);
+  padding: 32px 40px;
+  text-align: center;
+}
+
+.font-preview-sample {
+  font-size: 48px;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.font-preview-paragraph {
+  font-size: 18px;
+  line-height: 1.6;
+  opacity: 0.85;
+  margin-bottom: 12px;
+}
+
+.font-preview-name {
+  font-size: 13px;
+  opacity: 0.55;
+}
+
+.font-preview-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.font-preview-loading {
+  min-width: 200px;
+}

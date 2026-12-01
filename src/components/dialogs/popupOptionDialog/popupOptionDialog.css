@@ -1,0 +1,78 @@
+.popup-option-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(520px, 92vw);
+  min-height: 300px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.popup-option-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.popup-option-dialog-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-color);
+}
+
+.popup-option-dialog-body {
+  flex: 1;
+  min-height: 160px;
+  max-height: 50vh;
+  overflow: auto;
+  padding: 16px 20px;
+  box-sizing: border-box;
+}
+
+.popup-option-dialog-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-surface);
+}
+
+.popup-option-dialog-item-icon {
+  width: 28px;
+  font-size: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.popup-option-dialog-item-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.popup-option-dialog-drag {
+  flex-shrink: 0;
+  font-size: 18px;
+  color: var(--ui-text-muted);
+  cursor: grab;
+}
+
+.popup-option-dialog-drag:active {
+  cursor: grabbing;
+}
+
+.popup-option-dialog-footer {
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--ui-border);
+}

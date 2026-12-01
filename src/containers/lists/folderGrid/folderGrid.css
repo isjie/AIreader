@@ -1,0 +1,156 @@
+/* 与 .book-list-container-parent 使用同一锚点；顶部 padding 让位给
+ * .library-toolbar（44px 高 + 8px 上边距 + 余量）。 */
+.folder-grid-container {
+  position: absolute;
+  top: calc(75px + var(--menu-bar-height));
+  left: calc(var(--sidebar-width) + var(--content-gutter));
+  width: calc(100% - var(--sidebar-width) - var(--content-gutter));
+  height: calc(100% - 75px - var(--menu-bar-height));
+  padding: 64px 24px 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.folder-grid-scroll {
+  height: 100%;
+  overflow-y: auto;
+}
+
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 14px;
+  align-content: start;
+}
+
+.folder-card {
+  position: relative;
+  min-height: 138px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--fluent-layer-2);
+  border: 1px solid var(--fluent-stroke);
+  border-radius: var(--fluent-radius-lg);
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.folder-card:hover {
+  background: var(--fluent-control-hover);
+  border-color: var(--fluent-accent);
+}
+
+.folder-card-icon {
+  font-size: 30px;
+  line-height: 1;
+  color: var(--fluent-accent);
+}
+
+.folder-card-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.folder-card-meta {
+  font-size: 12px;
+  color: var(--fluent-text-secondary);
+}
+
+.folder-card-warning {
+  font-size: 11px;
+  color: #e24b4a;
+}
+
+.folder-card--missing {
+  opacity: 0.72;
+}
+
+.folder-card-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.folder-card:hover .folder-card-remove,
+.folder-card-remove:focus-visible {
+  opacity: 1;
+}
+
+.folder-card--add {
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-style: dashed;
+  background: transparent;
+  color: var(--fluent-text-secondary);
+  font-size: 13px;
+}
+
+.folder-card--add:hover {
+  color: var(--fluent-accent);
+}
+
+.folder-card-add-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.folder-grid-unfiled {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--fluent-stroke);
+  border-radius: var(--fluent-radius-md);
+  font-size: 12px;
+  color: var(--fluent-text-secondary);
+  background: var(--fluent-layer-1, transparent);
+}
+
+.folder-grid-unfiled-text {
+  flex: 1 1 200px;
+}
+
+.folder-grid-unfiled-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.folder-grid-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.folder-grid-empty-icon {
+  font-size: 46px;
+  line-height: 1;
+  color: var(--fluent-text-secondary);
+}
+
+.folder-grid-empty-title {
+  font-size: 14px;
+  font-weight: 600;
+}

@@ -1,0 +1,95 @@
+/* Standalone About window: Fluent ContentDialog with a fixed header and a
+ * single scrollable body, so the close button never scrolls out of view.
+ *
+ * Fixed height (not content-driven): the panel keeps a stable size and is
+ * vertically centered by .ui-overlay, so widening the spacing can never
+ * push the top edge up into the window menu bar. The body flexes into the
+ * remaining space and scrolls internally. */
+.about-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 560px;
+  max-width: 92vw;
+  height: 560px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.about-dialog-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 28px 22px;
+  border-bottom: 1px solid var(--fluent-divider);
+}
+
+.about-dialog-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--fluent-accent);
+  color: var(--fluent-on-accent);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+.about-dialog-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.about-dialog-subtitle {
+  margin-top: 2px;
+  color: var(--fluent-text-secondary);
+  font-size: 12px;
+}
+
+.about-dialog-body {
+  flex: 1;
+  min-height: 0;
+  padding: 26px 30px 34px;
+  overflow-y: auto;
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+.about-dialog-section {
+  margin-bottom: 28px;
+}
+
+.about-dialog-section:last-child {
+  margin-bottom: 0;
+}
+
+.about-dialog-section-title {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.about-dialog-section-body {
+  opacity: 0.88;
+}
+
+.about-dialog-line {
+  margin-bottom: 7px;
+}
+
+.about-dialog-line:last-child {
+  margin-bottom: 0;
+}
+
+.about-dialog-notice {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--fluent-divider);
+  font-size: 12px;
+  line-height: 1.8;
+  opacity: 0.72;
+}

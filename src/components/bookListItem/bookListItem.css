@@ -1,0 +1,105 @@
+/* 与文件夹行(.book-list-folder-item--row)共享书库容器上的行几何变量，
+ * 保证两者的左右边距、封面列宽、标题列起点、行高落在同一张网格。
+ * hover 材质与圆角也共用同一份 Fluent 令牌，使两类条目视觉语言一致。 */
+.book-list-item-container {
+  margin: 12px var(--list-row-margin-right, 25px) 12px var(--list-row-margin-left, 12px);
+  position: relative;
+  cursor: grab;
+  border-radius: var(--list-row-radius, var(--fluent-radius));
+  transition: background-color 0.1s ease;
+}
+.book-list-item-container:hover {
+  background: var(--fluent-control-hover);
+}
+.book-list-item-container:active {
+  cursor: grabbing;
+}
+.book-item-list-cover {
+  width: var(--list-cover-width, 43px);
+  height: var(--list-row-height, 65px);
+  opacity: 1;
+  cursor: pointer;
+  border-radius: 1px;
+  /* Block, not inline-block: the empty cover is a 105x150 box that only
+     looks small because of its transform, so as an inline-block its baseline
+     comes from that overflowing content and the list row grows to ~150px. */
+  display: block;
+}
+/* Fit the cover inside the frame so rows keep the same height. */
+.book-item-list-cover .book-cover-frame {
+  height: 100%;
+}
+.book-item-list-cover .book-item-image {
+  height: 100%;
+  object-fit: contain;
+}
+
+.book-item-list-title {
+  display: inline-block;
+  width: calc(100% - var(--list-title-left, 60px) - 20px);
+  height: 100%;
+  position: absolute;
+  top: 0px;
+  left: var(--list-title-left, 60px);
+  cursor: pointer;
+}
+
+.book-item-list-author {
+  width: 150px;
+  float: right;
+}
+.book-item-list-percentage {
+  width: 50px;
+  float: right;
+}
+.book-item-list-subtitle,
+.book-item-list-author,
+.book-item-list-percentage {
+  height: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-height: 18px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+}
+.book-item-list-subtitle {
+  width: calc(100% - 250px);
+  float: left;
+}
+.book-item-list-subtitle-text {
+  float: left;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.book-item-list-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.book-item-list-favorite {
+  font-size: 14px;
+  color: rgb(231, 69, 69);
+  opacity: 0.8;
+}
+.book-item-list-top {
+  font-size: 14px;
+  opacity: 1;
+  color: #77a2da;
+}
+.book-item-list-config {
+  cursor: pointer;
+}
+.list-icon {
+  margin: 15px 10px;
+  font-size: 20px;
+}

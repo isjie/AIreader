@@ -1,0 +1,158 @@
+.detail-cover {
+  max-width: 150px;
+  max-height: 230px;
+  margin: 10px;
+  z-index: 10;
+}
+.detail-cover-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 250px;
+  height: 250px;
+  margin-left: 50px;
+  margin-top: 20px;
+}
+.detail-dialog-book-info {
+  overflow-y: scroll;
+  height: 185px;
+  line-height: 1.25;
+  text-align: left;
+  overflow-x: hidden;
+  width: 100%;
+}
+/* Scrollbar visuals come from the global definition in styles/ui.css.
+ * The old local rules force-hid the thumb (display:none) so this pane
+ * had no visible scrollbar at all. */
+.detail-dialog-book-title,
+.detail-dialog-book-author,
+.detail-dialog-book-desc {
+  font-size: 15px;
+  line-height: 18px;
+}
+.detail-dialog-book-title {
+  margin-bottom: 5px;
+  margin-top: 5px;
+  text-align: center;
+  padding-left: 30px;
+  padding-right: 30px;
+  font-size: 16px;
+  line-height: 18px;
+}
+.detail-sub-info {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 4px;
+  width: 94%;
+  margin-left: 3%;
+  margin-top: 20px;
+}
+.detail-sub-info-item {
+  text-align: center;
+  line-height: 16px;
+  font-size: 13px;
+  min-width: 0;
+}
+.detail-sub-info-item .detail-sub-content-container {
+  height: 40px;
+}
+.detail-sub-title {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-bottom: 3px;
+}
+.detail-dialog-book-author {
+  margin-bottom: 5px;
+  text-align: center;
+  opacity: 0.8;
+  line-height: 16px;
+}
+.detail-sub-content-container {
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.detail-sub-content {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.detail-metadata-section {
+  width: 100%;
+}
+.detail-metadata-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px 12px;
+  width: 90%;
+  margin-left: 5%;
+  margin-top: 5px;
+}
+.detail-metadata-item {
+  min-width: 0;
+}
+.detail-metadata-label {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-bottom: 2px;
+}
+.detail-metadata-value-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.detail-metadata-value {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 16px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.detail-metadata-copy-btn {
+  flex-shrink: 0;
+  width: 18px;
+  height: 20px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  outline: none;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0.4;
+  background: transparent;
+}
+.detail-metadata-copy-btn:hover {
+  opacity: 0.7;
+}
+
+.detail-dialog-book-detail {
+  /* width: 80%; */
+  margin-top: 5px;
+  font-size: 15px;
+  width: 90%;
+  margin-left: 5%;
+  text-align: justify;
+  hyphens: auto;
+}
+.detail-dialog-book-desc {
+  opacity: 0.6;
+  margin-left: 5%;
+  margin-top: 10px;
+}
+.download-desk-container {
+  width: 346px;
+  height: 480px;
+  position: absolute;
+  left: calc(50vw - 173px);
+  top: calc(50vh - 240px);
+  z-index: var(--z-dialog);
+  animation: popup 0.1s ease-in-out 0s 1;
+  border-radius: var(--fluent-radius-xl);
+}

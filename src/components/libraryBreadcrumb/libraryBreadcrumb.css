@@ -1,0 +1,77 @@
+/* 列表上方的逐级导航条：与内容区左对齐，不属于页眉命令条浮层，
+ * 因此不画圆角框/阴影，只用文字层级表达「我在哪一级」。
+ * 高度预算（与 booklist.css 的 --with-breadcrumb 修正值联动）：
+ * 命令条底边 96px → 内容锚点 111px → 再让 8px 呼吸空隙
+ * → 本条 32px（119–151）→ 书卡列表从 155px 开始（+44px 下移）。
+ * 水平锚点与命令条/列表容器同源（侧边栏令牌 + gutter，见 ui.css）。 */
+.library-breadcrumb {
+  position: absolute;
+  top: calc(75px + var(--menu-bar-height) + 8px);
+  left: calc(var(--sidebar-width) + var(--content-gutter));
+  width: calc(100% - var(--sidebar-width) - var(--content-gutter));
+  height: 32px;
+  z-index: var(--z-content);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.library-breadcrumb .ui-btn {
+  flex: none;
+  height: 24px;
+  min-width: 0;
+  padding: 0 8px;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.library-breadcrumb-trail {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fluent-text-primary);
+}
+
+.library-breadcrumb-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.library-breadcrumb-sep {
+  padding: 0 2px;
+  font-weight: 400;
+  color: var(--fluent-text-secondary);
+}
+.library-breadcrumb-item {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.library-breadcrumb-item:hover {
+  background: var(--fluent-control-hover);
+}
+.library-breadcrumb-item.is-current {
+  cursor: default;
+  color: var(--fluent-text-secondary);
+}
+.library-breadcrumb-item.is-current:hover {
+  background: transparent;
+}

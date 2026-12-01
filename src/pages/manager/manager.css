@@ -1,0 +1,27 @@
+.manager {
+  width: 100%;
+  height: 100%;
+  /* Anchor the sidebar, top bar and book-list containers to the page
+   * itself instead of the viewport, matching the manager's bounds.
+   *
+   * flow-root creates a block formatting context: the sidebar's
+   * `margin-top: var(--menu-bar-height)` must NOT collapse through this
+   * parent, or the whole page shifts down an extra 36px while the
+   * absolutely positioned children (header, book lists) independently
+   * offset themselves by --menu-bar-height again — a double offset that
+   * pushes the command bar over the first row of book covers. */
+  position: relative;
+  display: flow-root;
+}
+/* 弹窗/浮层共用的点击遮罩。拖拽导入已移除，因此这里只保留遮罩本身，
+ * 不再有拖拽提示层（.arrow-text / .drag-info / .waring-*）。
+ * 位于遮罩层（--z-overlay-mask）：必须在页面常驻控件（工具栏、底部
+ * 悬浮条）之上，否则弹窗打开时这些控件仍会从遮罩里穿出来并可点击。 */
+.drag-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0px;
+  left: 0px;
+  z-index: var(--z-overlay-mask);
+}

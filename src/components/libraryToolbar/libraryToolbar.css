@@ -1,0 +1,118 @@
+/* 书库命令条：单行 Fluent 浮层，锚定在页眉带内（菜单栏正下方）。
+ * 只承载搜索、视图切换与导入动作；面包屑由 LibraryBreadcrumb 独立
+ * 渲染在列表上方，两者永不互相挤压。
+ * 属于页面常驻控件层（--z-page-chrome）：只压在内容之上，必须低于
+ * 遮罩与弹窗，否则打开设置时工具栏会穿透到弹窗上方。
+ * 固定 48px（顶 48 + 高 48 = 底边 96），与内容锚点 111px 留 15px 空隙。
+ * 水平锚点从侧边栏令牌推导（ui.css）：左右各留 12px gutter，与窗口
+ * 右缘对称——此前硬编码 220px 基准比侧边栏实际宽度（190px）大 30px，
+ * 命令条左侧凭空多出一段空隙。 */
+.library-toolbar {
+  position: absolute;
+  top: calc(var(--menu-bar-height) + 12px);
+  left: calc(var(--sidebar-width) + var(--content-gutter));
+  width: calc(100% - var(--sidebar-width) - var(--content-gutter) * 2);
+  height: 48px;
+  z-index: var(--z-page-chrome);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  background: var(--fluent-layer-2);
+  border: 1px solid var(--fluent-stroke);
+  border-radius: var(--fluent-radius-lg);
+  box-shadow: var(--fluent-shadow-flyout);
+  font-size: 12px;
+  /* 窄窗口下即使有元素被压缩裁切，也只在本条圆角矩形内裁，
+   * 不允许溢出画到内容区上。 */
+  overflow: hidden;
+}
+
+/* 全书库搜索框：命令栏第一个控件。基准 230px，空间不足时先于
+ * 其它控件收缩（min-width 150px），不会把切换与按钮挤出去。
+ * SearchBox 的 input 自带 width: calc(100% - 20px)（页眉场景为
+ * absolute 图标预留的空隙），在命令栏内图标本就 absolute 覆盖在
+ * input 上，不需要再缩——恢复满宽，保证左右内边距对称。 */
+.library-toolbar-search {
+  flex: 0 1 230px;
+  min-width: 150px;
+}
+.library-toolbar-search .header-search-box {
+  width: 100%;
+}
+
+.library-toolbar-spacer {
+  flex: 1 1 auto;
+  min-width: 4px;
+}
+
+.library-toolbar-status {
+  flex: 0 1 auto;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fluent-text-secondary);
+}
+
+.library-toolbar-segment {
+  flex: none;
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--fluent-stroke);
+  border-radius: var(--fluent-radius-md);
+}
+
+.library-toolbar-segment-item {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.library-toolbar-segment-item:hover {
+  background: var(--fluent-control-hover);
+}
+
+.library-toolbar-segment-item.is-active {
+  background: var(--fluent-accent);
+  color: var(--fluent-on-accent);
+}
+
+/* 自适应（窗口由宽到窄的降级次序，只作用于本行）：
+ * 1. ≤1200px：扫描状态文字先退场（瞬态信息，不损失功能）；
+ * 2. ≤1024px：次要动作「扫描新图书」退化为纯图标（title 提示仍在），
+ *    主动作「添加本地文件夹」保留文字；
+ * 3. ≤900px：全部动作按钮退化纯图标并收紧内边距；搜索框靠 flex
+ *    收缩与省略号兜底。
+ * 断点依据：满文字约需 720px 栏宽（窗口 ≈964px），面包屑已移出本行，
+ * 不再参与空间竞争。 */
+@media (max-width: 1200px) {
+  .library-toolbar-status {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .library-toolbar-scan .library-toolbar-btn-text {
+    display: none;
+  }
+  .library-toolbar-scan {
+    min-width: 0;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .library-toolbar-btn-text {
+    display: none;
+  }
+  .library-toolbar .ui-btn {
+    min-width: 0;
+    padding: 0 10px;
+  }
+}

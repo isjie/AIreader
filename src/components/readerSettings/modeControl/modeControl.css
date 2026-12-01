@@ -1,0 +1,35 @@
+.single-control-container {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  justify-content: space-around;
+}
+.single-page-icon,
+.two-page-icon {
+  font-size: 60px;
+  text-align: center;
+}
+.single-mode-text,
+.double-mode-text {
+  font-size: 14px;
+  line-height: 27px;
+  opacity: 1;
+  text-align: center;
+}
+.single-mode-container,
+.double-mode-container {
+  cursor: pointer;
+  text-align: center;
+}
+
+/* Segmented primitive owns the layout; legacy classes only keep icon glyphs. */
+.ui-segmented.single-control-container {
+  width: auto;
+  height: auto;
+  justify-content: flex-start;
+}
+
+.ui-segmented .two-page-icon,
+.ui-segmented .single-page-icon {
+  font-size: 20px;
+}

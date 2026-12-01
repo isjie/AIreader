@@ -1,0 +1,431 @@
+.book-list-container-parent {
+  position: absolute;
+  /* Same anchor as every other home container (75px bar + menu bar): a
+   * legacy hard-coded 80px left the grid starting under the command bar,
+   * so the top strip of the first row of covers was hidden behind it.
+   * The library command bar now floats inside the header band (above the
+   * 75px anchor), so home no longer needs an extra top shift here. */
+  top: calc(75px + var(--menu-bar-height));
+  left: calc(var(--sidebar-width) + var(--content-gutter));
+  width: calc(100% - var(--sidebar-width) - var(--content-gutter));
+  height: calc(100% - 75px - var(--menu-bar-height));
+  overflow: visible;
+}
+/* 进入文件夹时列表上方多一条 LibraryBreadcrumb（32px + 与命令条的
+ * 8px 呼吸空隙，见 libraryBreadcrumb.css 的高度预算），内容区同步
+ * 下移 44px：导航条占 119–151px，书卡从 155px 开始。
+ * 顶层（无 activeFolder）不渲染导航条，本类不生效。 */
+.book-list-container-parent--with-breadcrumb {
+  top: calc(75px + var(--menu-bar-height) + 44px);
+  height: calc(100% - 75px - var(--menu-bar-height) - 44px);
+}
+.book-list-folder-empty {
+  width: 100%;
+  padding: 40px 0;
+  list-style: none;
+  text-align: center;
+  font-size: 13px;
+  color: var(--fluent-text-secondary);
+}
+/* home 路由整库为空时的就地空态：与 FolderGrid 的 ui-empty-state 同一套
+ * 语言（图标 + 标题 + 提示 + 主按钮），并在容器内垂直居中。 */
+.book-list-empty-library {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+}
+.book-list-empty-library-icon {
+  font-size: 44px;
+  color: var(--fluent-text-tertiary);
+}
+.book-list-empty-library-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fluent-text-primary);
+}
+.book-list-header {
+  --book-bar-gap: 12px; /* float inset from the grid edges (also used by the
+   * collapsed inline anchor in the bookList component) */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  bottom: 10px;
+  left: calc(
+    var(--sidebar-width) + var(--content-gutter) + var(--book-bar-gap)
+  );
+  width: calc(
+    100% - var(--sidebar-width) - var(--content-gutter) -
+      var(--book-bar-gap) * 2
+  );
+  /* The book grid container (.book-list-container-parent) is a sibling that
+   * comes later in the DOM and stretches all the way to the viewport bottom;
+   * with many books the last row scrolls right under this bar. An opaque,
+   * elevated toolbar surface keeps the actions visually separated from the
+   * grid no matter how far the user scrolls. */
+  /* 页面常驻控件层（--z-page-chrome）：压住滚动的内容，但要低于遮罩与
+   * 弹窗——它只是页面的一部分，不该盖在设置/编辑弹窗上面。 */
+  z-index: var(--z-page-chrome);
+  padding: 4px 12px;
+  box-sizing: border-box;
+  background: var(--fluent-layer-2);
+  border: 1px solid var(--fluent-stroke);
+  border-radius: var(--fluent-radius-lg);
+  box-shadow: var(--fluent-shadow-flyout);
+}
+.book-list-header-right {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.book-list-container {
+  width: 100%;
+  /* Reserve the floating action bar's footprint so the last row of books can
+   * always scroll fully above it instead of sliding underneath the buttons. */
+  height: calc(100% - 64px);
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  user-select: text;
+
+  /* 列表视图行几何：书卡行(.book-list-item-container)与文件夹行
+   * (.book-list-folder-item--row)必须共用同一份数值，两者的左右边距、
+   * 封面/图标列宽、标题列起点、行高才会严格落在同一张网格上。
+   * 定义在容器上，书卡组件与文件夹行都继承它，避免两处硬编码漂移。
+   * 这些值与书卡组件的内联尺寸(45x65)保持一致；封面列宽取 45px 是
+   * 因为无封面书卡用 EmptyCover 的固定 45px 宽。 */
+  --list-row-height: 65px;
+  --list-cover-width: 45px;
+  --list-title-left: 60px;
+  --list-row-margin-left: 12px;
+  --list-row-margin-right: 25px;
+  --list-row-radius: var(--fluent-radius);
+}
+
+.icon-cover {
+  font-weight: 500;
+}
+.booklist-manage-container {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.book-manage-title {
+  font-size: 15px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 5px;
+}
+.book-manage-title:hover {
+  background: var(--fluent-control-hover);
+}
+.book-list-page-navigator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 5px;
+  margin-left: 10px;
+}
+.book-list-total-page {
+  margin-left: 25px;
+  /* width: 50px; */
+  height: 40px;
+  margin: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* 底部阅读状态筛选下拉（全部/未阅读/阅读中/已完成）。
+ * 复用 .lang-setting-dropdown 的基础样式，这里只做书库底栏的
+ * 上下文覆盖：收起态透明融入底栏；展开的原生 option 弹层不吃
+ * 全局主题，必须显式指定前景/背景色——否则选项继承底栏前景色
+ * （深色主题下是白字），落在原生白底上就是白字白底（v94 修）。 */
+.book-list-status-filter {
+  width: 84px;
+  height: 30px;
+  margin: 0 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.book-list-status-filter option {
+  background: var(--fluent-layer-2);
+  color: var(--fluent-text-primary);
+}
+.book-list-prev-page {
+  cursor: pointer;
+  margin-right: 10px;
+}
+.book-list-next-page {
+  cursor: pointer;
+  margin-left: 10px;
+}
+.book-list-page-input {
+  width: 50px;
+  height: 30px;
+  text-align: center;
+  border: 1px solid #d9d9d9;
+  background-color: transparent;
+  border-radius: 5px;
+  margin: 0 10px;
+}
+.book-list-page-container {
+  display: flex;
+  align-items: center;
+}
+.book-card-scale-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 120px !important;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  margin-right: 10px;
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+.book-card-scale-slider:hover {
+  opacity: 1;
+}
+.book-card-scale-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50%;
+  cursor: pointer;
+  margin-top: 2px;
+}
+.book-card-scale-slider::-moz-range-thumb {
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+/* 逐层浏览：子文件夹卡片必须与同视图的书卡并排，不能一列一个。
+ * 三个视图的容器布局不同，规则按视图分别对齐：
+ * - card：ul 是 block，书卡靠 float:left 排队 → 文件夹也浮动；
+ * - cover：ul 是 flex-wrap，flex item 天然忽略 float → 保持 133px 卡宽；
+ * - list：书是全宽行 → 关掉浮动、卡片横排铺满整行。
+ * 选择器统一用 .book-list-folder-item 前缀（特异性 0,2,0），压过
+ * folderGrid.css 里后加载的 .folder-card（0,1,0），避免 min-height /
+ * padding 被基础样式覆盖。 */
+.book-list-folder-item {
+  float: left;
+  width: calc(133px * var(--card-scale, 1));
+  flex: 0 0 auto;
+  list-style: none;
+}
+/* 与书卡封面同尺寸同偏移（见 bookCardItem.css 的 .book-item-cover）：
+ * 105px 宽 + 左右各 15px 留白 → 文件夹块之间自然留 30px 间距，
+ * 且与同一行书卡的封面精确对齐，不显得挤在一起。 */
+.book-list-folder-item .folder-card {
+  width: calc(105px * var(--card-scale, 1));
+  min-height: calc(137px * var(--card-scale, 1));
+  margin: calc(10px * var(--card-scale, 1))
+    calc(15px * var(--card-scale, 1));
+  padding: 12px;
+  gap: 6px;
+}
+.book-list-folder-item .folder-card-icon {
+  font-size: 26px;
+}
+.book-list-folder-item .folder-card-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  word-break: break-all;
+  overflow: hidden;
+}
+
+/* 列表模式：文件夹行与书卡行(.book-list-item-container)共享同一套行模型。
+ * 1) li 用与书卡一致的 margin，整行起点/右边界与书卡对齐；
+ * 2) 封面列固定 --list-cover-width，标题列从 --list-title-left 起，
+ *    与书卡的封面(43px)+文字(60px)落在同一竖线；
+ * 3) 行高与书卡一致(--list-row-height)，避免逐行错位。 */
+.book-list-folder-item--row {
+  float: none;
+  width: auto;
+  margin: 12px var(--list-row-margin-right) 12px var(--list-row-margin-left);
+}
+/* 列表模式下文件夹不再是一张独立卡片，而是与书卡同构的一行：透明底、
+ * Fluent 半径与 hover 材质。这样两种条目共享同一套 Win11 列表行语言。 */
+.book-list-folder-item--row .folder-card {
+  width: 100%;
+  margin: 0;
+  flex-direction: row;
+  align-items: center;
+  min-height: var(--list-row-height);
+  height: var(--list-row-height);
+  box-sizing: border-box;
+  padding: 0;
+  gap: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--list-row-radius);
+  transition: background-color 0.1s ease;
+}
+.book-list-folder-item--row .folder-card:hover,
+.book-list-folder-item--row .folder-card:focus-visible {
+  background: var(--fluent-control-hover);
+  border-color: transparent;
+}
+/* 图标占据与书封面完全相同的槽位，居中对齐。 */
+/* 列表视图的文件夹占位与书封面（43×65）等大的迷你封面，同一套
+ * 伪元素图形按比例缩小，保持三视图占位语言一致。 */
+.book-list-folder-item--row .folder-card-icon {
+  flex: 0 0 var(--list-cover-width);
+  width: var(--list-cover-width);
+  height: var(--list-row-height);
+  font-size: 0;
+  position: relative;
+  border-radius: var(--fluent-radius-sm);
+  background: linear-gradient(155deg, var(--fluent-layer-2), var(--fluent-layer-1));
+  border: 1px solid var(--fluent-stroke);
+}
+.book-list-folder-item--row .folder-card-icon::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 16px;
+  width: 16px;
+  height: 7px;
+  border-radius: 3px 3px 0 0;
+  background: var(--fluent-text-tertiary);
+}
+.book-list-folder-item--row .folder-card-icon::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 21px;
+  width: 36px;
+  height: 28px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--fluent-text-secondary), var(--fluent-text-tertiary));
+}
+/* 名称从 --list-title-left 起，与书卡标题列左边界对齐。
+ * 图标槽位占 --list-cover-width，剩余间距由 padding-left 补齐到 60px，
+ * 这样文件夹名与书名落在同一竖线（232 + 60 = 292）。 */
+.book-list-folder-item--row .folder-card-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: var(--list-row-height);
+  padding: 0 10px 0 calc(var(--list-title-left) - var(--list-cover-width));
+  font-size: 15px;
+  color: var(--fluent-text-primary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.book-list-folder-item--row .folder-card-meta {
+  flex: 0 0 auto;
+  padding-right: 10px;
+  font-size: 13px;
+  color: var(--fluent-text-secondary);
+  text-align: right;
+}
+
+/* 封面视图：书卡是 400px 横卡（左侧 120px 封面 + 右侧 240px 信息）。
+ * 文件夹做成同构横卡，左侧图标占封面槽位、右侧放名称与书数，
+ * 两者在同一 flex 网格里尺寸、间距、基线才会一致。 */
+.book-list-folder-item--cover {
+  width: 400px;
+  height: 209px;
+  /* cover 容器是 flex-wrap，li 靠 flex item 排队；高度固定后与书卡齐平 */
+  flex: 0 0 400px;
+}
+/* 左侧 120px 图标槽（绝对定位，脱离文字流，避免撑高行），右侧文字
+ * 用 padding-left 让出图标+间距，名称与书数垂直堆叠、紧随其后者如
+ * 书卡的标题/作者列。整体 400×209 与书卡同构。 */
+.book-list-folder-item--cover .folder-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  display: block;
+  min-height: 0;
+  padding: 5px 15px 15px;
+  /* 与书卡一致：封面视图条目是透明横卡，不加卡片底色和边框 */
+  background: transparent;
+  border: none;
+}
+/* 图标槽位与书卡的 120px 封面同宽、同位置（封面 margin 5px 15px）。 */
+.book-list-folder-item--cover .folder-card-icon {
+  position: absolute;
+  top: 5px;
+  left: 15px;
+  width: 120px;
+  height: 171px;
+  /* font-size 0 隐藏 iconfont 字形，图形由伪元素绘制 */
+  font-size: 0;
+  border-radius: var(--fluent-radius);
+  /* 文件夹占位封面：与书封面等大、等视觉重量。用户明确要求占位图和
+   * 图书封面一样大——书侧是满幅封面图，文件夹侧若是槽内小图标会轻重
+   * 失衡。参考 Win11 文件管理器的文件夹缩略图：中性 surface 底 + 实心
+   * 带 tab 文件夹图形，全部走主题变量，浅色/深色主题同时成立。 */
+  background: linear-gradient(155deg, var(--fluent-layer-2), var(--fluent-layer-1));
+  border: 1px solid var(--fluent-stroke);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+/* 文件夹 tab（突出的舌片） */
+.book-list-folder-item--cover .folder-card-icon::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 46px;
+  width: 42px;
+  height: 16px;
+  border-radius: 7px 7px 0 0;
+  background: var(--fluent-text-tertiary);
+}
+/* 文件夹主体 */
+.book-list-folder-item--cover .folder-card-icon::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 58px;
+  width: 96px;
+  height: 74px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, var(--fluent-text-secondary), var(--fluent-text-tertiary));
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+/* 右侧信息区与书卡的标题/作者列同起点（封面 120 + 15 间距）。 */
+.book-list-folder-item--cover .folder-card-name {
+  display: -webkit-box;
+  width: 235px;
+  min-width: 0;
+  margin: 10px 0 0 150px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  word-break: break-all;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 17px;
+  color: var(--fluent-text-primary);
+}
+.book-list-folder-item--cover .folder-card-meta {
+  display: block;
+  width: 235px;
+  min-width: 0;
+  margin: 5px 0 0 150px;
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--fluent-text-secondary);
+}

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Upstream Koodo Reader issues
+    url: https://github.com/troyeguo/koodo-reader/issues
+    about: For issues inherited from the upstream project.

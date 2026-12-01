@@ -1,0 +1,107 @@
+/* WorkBuddy-style app menu drawn inside the window title bar.
+ *
+ * On Windows/Linux the main window uses Window Controls Overlay (main.js),
+ * so the renderer owns the caption area: this bar paints the whole strip in
+ * the same solid colour as the native caption buttons, and the system
+ * minimize/maximize/close buttons float on top at the right. The bar is a
+ * drag region so the window can still be moved by its title bar; all
+ * interactive children opt out with -webkit-app-region: no-drag.
+ *
+ * On macOS (no overlay) env() falls back and the same strip sits at the top
+ * of the page content. Either way every manager anchor is offset by
+ * --menu-bar-height, so the rest of the layout is identical.
+ *
+ * Layering policy: the menu bar is window chrome and must stay visible and
+ * clickable while anything else is on screen — full-screen pages
+ * (.stats-page, z:1000) and every dialog hit layer (.ui-overlay z:1000,
+ * vex z:1111) sit below it. Only the protection lock screen (z:99999)
+ * intentionally covers it. */
+.menu-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(titlebar-area-height, var(--menu-bar-height));
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: env(titlebar-area-x, 8px);
+  padding-right: 8px;
+  box-sizing: border-box;
+  background: var(--fluent-app-bg);
+  z-index: 1200;
+  -webkit-app-region: drag;
+}
+
+/* Windows draws the caption buttons (and their opaque background) on top of
+ * the renderer across the rightmost strip of the title bar. A border-bottom
+ * on .menu-bar is therefore hidden under that strip, leaving a gap in the
+ * divider. Paint the line as a full-width fixed rule one pixel BELOW the
+ * caption area instead, so it stays continuous from edge to edge. */
+.menu-bar::after {
+  content: "";
+  position: fixed;
+  top: env(titlebar-area-height, var(--menu-bar-height));
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--fluent-divider);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.menu-bar button {
+  -webkit-app-region: no-drag;
+}
+
+.menu-bar-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: var(--fluent-radius-sm);
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.menu-bar-icon-btn:hover {
+  background-color: var(--fluent-control-hover);
+}
+
+.menu-bar-icon-btn:active {
+  background-color: var(--fluent-control-pressed);
+}
+
+.menu-bar-collapse-icon {
+  line-height: 1;
+}
+
+.menu-bar-item {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--fluent-radius-sm);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease;
+}
+
+.menu-bar-item:hover {
+  background-color: var(--fluent-control-hover);
+}
+
+.menu-bar-item:active {
+  background-color: var(--fluent-control-pressed);
+}

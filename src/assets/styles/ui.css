@@ -1,0 +1,885 @@
+/* AIreader design system — Windows 11 (Fluent 2) visual language.
+ *
+ * This file is the single source of truth for color, material, radius,
+ * elevation and typography. There are exactly two layers:
+ *   1. --fluent-*  : raw palette primitives, one set per light/dark theme.
+ *   2. --ui-* / legacy aliases : semantic tokens consumed by components.
+ *
+ * --accent-rgb is the only runtime override (themeUtil injects the user's
+ * custom color). theme.css deliberately declares no :root variable block;
+ * it only maps legacy Koodo class names onto the tokens below. Because the
+ * palette lives here, switching data-theme updates every surface from one
+ * place and light/dark can never drift apart.
+ *
+ * Pages and dialogs must consume these primitives instead of declaring
+ * their own color variables or hardcoding hex values.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---------------------------------------------------------- layout */
+  /* Height of the app-level horizontal menu bar (collapse-sidebar icon +
+   * text menus). Every manager-page anchor (sidebar, header, list
+   * containers) is offset by this variable so the bar can be resized in
+   * exactly one place. */
+  --menu-bar-height: 36px;
+
+  /* Dialog safe area: the viewport strip reserved for window chrome.
+   * Every route shares the same Window Controls Overlay (main.js), so the
+   * top bar height applies globally — not only on routes that render the
+   * in-window menu bar. Dialog layers (.ui-overlay, vex) start their
+   * layout below this line, so a tall centered dialog can never slide
+   * under the menu bar or the OS caption buttons. */
+  --dialog-safe-top: var(--menu-bar-height);
+
+  /* Sidebar width tokens: .sidebar is 190px expanded / 70px icon rail
+   * (sidebar.css). Every library-page horizontal anchor (command bar,
+   * breadcrumb, list containers) must be derived from these tokens plus
+   * --content-gutter — never hardcode 200/203/220px again. Those legacy
+   * constants predate the 190px sidebar and left a 30px phantom gap to
+   * the left of the command bar while its right inset was only 12px. */
+  --sidebar-width: 190px;
+  --sidebar-rail-width: 70px;
+  --content-gutter: 12px;
+
+  /* ------------------------------------------------------- stacking */
+  /* Single source of truth for layering. Pages must not invent z-index
+   * values: a component's depth is a property of its role, not of the
+   * moment it was written. Order, bottom to top:
+   *   content       scrollable page body (book grid, settings panels)
+   *   page-chrome   persistent page controls that float over content
+   *                 (library toolbar, bottom action bar) — they belong
+   *                 UNDER any modal, otherwise they punch through it
+   *   overlay-mask  click-catcher behind modals; must also cover the
+   *                 page chrome so the whole page is inert while a
+   *                 dialog is open
+   *   dialog        modal surfaces
+   *   tooltip       hover hints, always above dialogs (they are often
+   *                 triggered by controls inside a dialog)
+   * Anything genuinely full-screen and page-level (stats page, .ui-overlay)
+   * keeps its own higher layer; those are documented where they live. */
+  --z-content: 10;
+  --z-page-chrome: 20;
+  --z-overlay-mask: 30;
+  --z-dialog: 40;
+  --z-tooltip: 50;
+
+  /* ---------------------------------------------------------- accent */
+  --accent-rgb: 0, 103, 192; /* Windows 11 default accent #0067C0 */
+  --fluent-accent: rgb(var(--accent-rgb));
+  --fluent-accent-hover: rgba(var(--accent-rgb), 0.88);
+  --fluent-accent-pressed: rgba(var(--accent-rgb), 0.74);
+  --fluent-accent-subtle: rgba(var(--accent-rgb), 0.1);
+  --fluent-accent-subtle-hover: rgba(var(--accent-rgb), 0.16);
+  --fluent-on-accent: #ffffff;
+
+  /* ------------------------------------------------- neutral (light) */
+  --fluent-text-primary: #1b1b1b;
+  --fluent-text-secondary: #616161;
+  --fluent-text-tertiary: #8d8d8d;
+
+  --fluent-app-bg: #f3f3f3; /* Mica window backdrop */
+  --fluent-layer-1: #fafafa;
+  --fluent-layer-2: #ffffff; /* cards, dialogs */
+  --fluent-solid-bg: #ffffff;
+
+  --fluent-stroke: #e4e4e4;
+  --fluent-stroke-strong: #cfcfcf;
+  --fluent-divider: rgba(0, 0, 0, 0.07);
+  --fluent-control-fill: rgba(255, 255, 255, 0.7);
+  --fluent-control-stroke: rgba(0, 0, 0, 0.11);
+  --fluent-control-hover: rgba(0, 0, 0, 0.045);
+  --fluent-control-pressed: rgba(0, 0, 0, 0.075);
+
+  --fluent-acrylic: rgba(250, 250, 250, 0.78);
+  --fluent-acrylic-strong: rgba(243, 243, 243, 0.88);
+  --fluent-mica: rgba(243, 243, 243, 0.8);
+  --fluent-acrylic-blur: saturate(1.5) blur(24px);
+
+  /* ------------------------------------------------------- elevation */
+  --fluent-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  --fluent-shadow-flyout: 0 8px 24px rgba(0, 0, 0, 0.14),
+    0 0 0 1px rgba(0, 0, 0, 0.07);
+  --fluent-shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(0, 0, 0, 0.07);
+  --fluent-shadow-header: 0 1px 3px rgba(0, 0, 0, 0.06);
+
+  /* -------------------------------------------------- geometry & type */
+  --fluent-radius-sm: 4px;
+  --fluent-radius: 6px;
+  --fluent-radius-lg: 8px;
+  --fluent-radius-xl: 12px;
+  --fluent-control-height: 32px;
+  --fluent-font-ui: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI",
+    "Microsoft YaHei UI", "Microsoft YaHei", -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  --fluent-font-display: "Segoe UI Variable Display", "Segoe UI Variable",
+    "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+
+  /* -------------------------------------------------- semantic tokens */
+  --ui-surface: var(--fluent-layer-2);
+  --ui-surface-strong: var(--fluent-layer-1);
+  --ui-border: var(--fluent-stroke);
+  --ui-border-strong: var(--fluent-stroke-strong);
+  --ui-text-muted: var(--fluent-text-secondary);
+  --ui-hover: var(--fluent-control-hover);
+  --ui-accent-soft: var(--fluent-accent-subtle);
+  --ui-danger: #c42b1c; /* Win11 system red */
+  --ui-warning: #9d5d00; /* Win11 system orange */
+  --ui-radius: var(--fluent-radius-lg);
+  --ui-radius-sm: var(--fluent-radius);
+
+  /* ------------------------------------------------------------------
+   * Legacy aliases. Older stylesheets still reference these names; they
+   * are declared once here instead of being patched per file, so they
+   * automatically follow the active Fluent palette and theme.
+   */
+  --app-bg: var(--fluent-app-bg);
+  --text-color: var(--fluent-text-primary);
+  --text-weak: var(--fluent-text-secondary);
+  --link-color: var(--fluent-accent);
+  --hover-bg: var(--fluent-control-hover);
+  --input-bg: var(--fluent-control-fill);
+  --control-bg: var(--fluent-accent);
+  --on-control: var(--fluent-on-accent);
+  --accent-bg: var(--fluent-accent);
+  --filled-bg: var(--fluent-accent);
+  --on-filled: var(--fluent-on-accent);
+  --panel-bg: var(--fluent-layer-2);
+  --cover-bg: var(--fluent-layer-2);
+  --drag-bg: rgba(0, 0, 0, 0.4);
+  --sidebar-divider: var(--fluent-divider);
+  --active-item-bg: var(--fluent-accent-subtle);
+  --tab-active-bg: var(--fluent-accent-subtle);
+  --float-shadow: var(--fluent-shadow-dialog);
+  --header-shadow: var(--fluent-shadow-header);
+  --soft-shadow: var(--fluent-shadow-card);
+  --spine-border: 1px solid var(--fluent-stroke);
+  --divider: var(--fluent-divider);
+  --option-border: 1px solid var(--fluent-control-stroke);
+  --card-border: 1px solid var(--fluent-stroke);
+
+  --color-theme-color: var(--fluent-accent);
+  --color-primary: var(--fluent-accent);
+  --color-border: var(--ui-border);
+  --color-hover: var(--ui-accent-soft);
+  --color-background: var(--ui-surface);
+  --color-card-bg: var(--ui-surface);
+  --pill-card-bg: var(--ui-surface);
+  --pill-hover-bg: var(--ui-hover);
+  --pill-border: var(--ui-border);
+  --pill-text: currentColor;
+  --pill-muted: var(--ui-text-muted);
+  --stats-card-bg: var(--ui-surface);
+  --stats-hover-bg: var(--ui-hover);
+  --stats-border: var(--ui-border);
+  --stats-muted: var(--ui-text-muted);
+  --stats-text: currentColor;
+  --stats-range-bg: var(--ui-surface);
+  --reader-dialog-anchor-x: 50%;
+  --reader-dialog-width: 280px;
+  --card-scale: 1;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Accent keeps --accent-rgb as the single source (user override wins).
+   * Only its alpha derivatives are re-tuned for dark surfaces. */
+  --fluent-accent-hover: rgba(var(--accent-rgb), 0.84);
+  --fluent-accent-pressed: rgba(var(--accent-rgb), 0.7);
+  --fluent-accent-subtle: rgba(var(--accent-rgb), 0.16);
+  --fluent-accent-subtle-hover: rgba(var(--accent-rgb), 0.24);
+
+  --fluent-text-primary: #f3f3f3;
+  --fluent-text-secondary: #c4c4c4;
+  --fluent-text-tertiary: #9a9a9a;
+
+  --fluent-app-bg: #202020;
+  --fluent-layer-1: #272727;
+  --fluent-layer-2: #2d2d2d;
+  --fluent-solid-bg: #2d2d2d;
+
+  --fluent-stroke: #3b3b3b;
+  --fluent-stroke-strong: #4c4c4c;
+  --fluent-divider: rgba(255, 255, 255, 0.07);
+  --fluent-control-fill: rgba(255, 255, 255, 0.055);
+  --fluent-control-stroke: rgba(255, 255, 255, 0.1);
+  --fluent-control-hover: rgba(255, 255, 255, 0.065);
+  --fluent-control-pressed: rgba(255, 255, 255, 0.095);
+
+  --fluent-acrylic: rgba(43, 43, 43, 0.8);
+  --fluent-acrylic-strong: rgba(38, 38, 38, 0.88);
+  --fluent-mica: rgba(32, 32, 32, 0.84);
+
+  --fluent-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.045);
+  --fluent-shadow-flyout: 0 10px 28px rgba(0, 0, 0, 0.46),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  --fluent-shadow-dialog: 0 28px 72px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  --fluent-shadow-header: 0 1px 3px rgba(0, 0, 0, 0.32);
+
+  --ui-danger: #ff99a4;
+  --ui-warning: #fcb900;
+  --drag-bg: rgba(255, 255, 255, 0.16);
+}
+
+:focus-visible {
+  outline: 2px solid var(--fluent-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--fluent-accent-subtle-hover);
+}
+
+/* Low-specificity normalization for native controls that predate the
+ * primitives. :where() keeps component rules authoritative. */
+:where(body) {
+  font-family: var(--fluent-font-ui);
+}
+
+:where(button, input, select, textarea) {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:where(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--fluent-accent);
+  outline-offset: 1px;
+}
+
+@keyframes ui-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ui-dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ui-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ------------------------------------------------------------------ buttons
+ * WinUI Button: 32px high, 6px corner radius, flat fill with a hairline
+ * stroke. Hover is neutral; the accent is reserved for the filled
+ * (primary) variant and for selection, so the UI stays calm. */
+
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 72px;
+  height: var(--fluent-control-height);
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--fluent-radius);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease,
+    color 0.12s ease, transform 0.08s ease;
+}
+
+/* Compound selectors keep the primitives authoritative over legacy
+ * single-class rules imported after this file. */
+.ui-btn.ui-btn--primary,
+.ui-btn.ui-btn--ghost,
+.ui-btn.ui-btn--link,
+.ui-btn.ui-btn--sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-family: inherit;
+  line-height: 1;
+}
+
+.ui-btn.ui-btn--primary {
+  height: var(--fluent-control-height);
+  min-height: var(--fluent-control-height);
+  padding: 0 14px;
+  background-color: var(--fluent-accent);
+  border-color: transparent;
+  color: var(--fluent-on-accent);
+}
+
+.ui-btn.ui-btn--primary:hover {
+  background-color: var(--fluent-accent-hover);
+}
+
+.ui-btn.ui-btn--primary:active {
+  background-color: var(--fluent-accent-pressed);
+}
+
+.ui-btn.ui-btn--ghost {
+  height: var(--fluent-control-height);
+  min-height: var(--fluent-control-height);
+  padding: 0 14px;
+  background: var(--fluent-control-fill);
+  border: 1px solid var(--fluent-control-stroke);
+  border-bottom-color: var(--fluent-stroke-strong);
+  color: inherit;
+}
+
+.ui-btn.ui-btn--ghost:hover {
+  background-color: var(--fluent-control-hover);
+}
+
+.ui-btn.ui-btn--ghost:active {
+  background-color: var(--fluent-control-pressed);
+}
+
+.ui-btn.ui-btn--link {
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  padding: 3px 6px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--fluent-accent);
+}
+
+.ui-btn.ui-btn--link:hover {
+  background-color: var(--fluent-accent-subtle);
+  border-radius: var(--fluent-radius-sm);
+}
+
+.ui-btn.ui-btn--sm {
+  min-width: 0;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: var(--fluent-radius-sm);
+}
+
+.ui-btn:active {
+  transform: translateY(1px);
+}
+
+.ui-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ------------------------------------------------------------ overlay panels
+ * WinUI ContentDialog / Flyout: acrylic surface, 12px corners, layered
+ * shadow, and a subtle enter animation.
+ *
+ * The overlay is a transparent full-screen hit layer, NOT a dimming scrim:
+ * the Windows caption buttons (minimize/maximize/close) are painted by the
+ * OS above any backdrop, so a dimmed page would leave them as a glaring
+ * bright rectangle (they cannot be dimmed from CSS). Keeping dialogs
+ * backdrop-free matches the Setting dialog — page, title-bar menu and
+ * caption buttons all stay at full brightness, and the dialog itself is
+ * separated by its own shadow and border. */
+.ui-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  box-sizing: border-box;
+  animation: ui-fade-in 0.15s ease;
+}
+
+.ui-dialog-panel {
+  position: relative;
+  max-width: min(880px, 92vw);
+  /* Reserve the window-chrome strip at the top: even a dialog that fills
+   * the whole client area stays clear of the menu bar / caption buttons,
+   * while the flex centering of .ui-overlay keeps it centered in the
+   * viewport. Matches the overlay's 32px vertical padding. */
+  max-height: calc(100vh - var(--dialog-safe-top) - 64px);
+  overflow: auto;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--fluent-stroke);
+  border-radius: var(--fluent-radius-xl);
+  background: var(--fluent-acrylic-strong);
+  backdrop-filter: var(--fluent-acrylic-blur);
+  color: var(--text-color);
+  box-shadow: var(--fluent-shadow-dialog);
+  animation: ui-dialog-in 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ui-dialog-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--fluent-radius);
+  background: transparent;
+  color: var(--ui-text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.ui-dialog-close:hover {
+  background: var(--fluent-control-hover);
+  color: var(--fluent-text-primary);
+}
+
+.ui-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--fluent-radius);
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.ui-icon-btn:hover {
+  background-color: var(--fluent-control-hover);
+  color: var(--fluent-text-primary);
+}
+
+.ui-icon-btn:active {
+  background-color: var(--fluent-control-pressed);
+}
+
+.ui-icon-btn.ui-icon-btn--danger:hover {
+  background-color: rgba(196, 43, 28, 0.1);
+  color: var(--ui-danger);
+}
+
+/* ------------------------------------------------------------- empty states */
+
+.ui-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  color: var(--ui-text-muted);
+  text-align: center;
+}
+
+.ui-empty-state-hint {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------- progress */
+
+.ui-spinner {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--fluent-stroke);
+  border-top-color: var(--fluent-accent);
+  border-radius: 50%;
+  animation: ui-spin 0.8s linear infinite;
+}
+
+/* ------------------------------------------------------------- form controls
+ * WinUI TextBox: 32px high, 6px corners, hairline stroke, and a 2px
+ * accent underline on focus. Placeholder uses secondary text. */
+
+.ui-input,
+.ui-textarea,
+.ui-form-input,
+.ui-form-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--fluent-control-stroke);
+  border-bottom-color: var(--fluent-stroke-strong);
+  border-radius: var(--fluent-radius);
+  background: var(--fluent-control-fill);
+  color: inherit;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.12s ease, background-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.ui-input,
+.ui-textarea {
+  font-size: 14px;
+}
+
+.ui-input {
+  height: var(--fluent-control-height);
+  padding: 0 11px;
+}
+
+.ui-textarea {
+  min-height: 72px;
+  padding: 8px 11px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.ui-input:hover,
+.ui-textarea:hover,
+.ui-form-input:hover,
+.ui-form-textarea:hover {
+  border-color: var(--fluent-stroke-strong);
+}
+
+.ui-input:focus,
+.ui-textarea:focus,
+.ui-form-input:focus,
+.ui-form-textarea:focus {
+  border-bottom: 2px solid var(--fluent-accent);
+  background: var(--fluent-solid-bg);
+  box-shadow: none;
+}
+
+.ui-input::placeholder,
+.ui-textarea::placeholder,
+.ui-form-input::placeholder,
+.ui-form-textarea::placeholder {
+  color: var(--fluent-text-tertiary);
+}
+
+.ui-form-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--fluent-control-height);
+  margin-bottom: 10px;
+}
+
+.ui-form-row > label,
+.ui-form-label {
+  flex: 0 0 auto;
+  min-width: 72px;
+  color: var(--ui-text-muted);
+  font-size: 13px;
+}
+
+.ui-form-row--between {
+  justify-content: space-between;
+}
+
+.ui-btn-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ------------------------------------------------------- settings forms
+ * Shared primitives for the inline "add / edit" forms used across the
+ * settings pages (AI providers, chapter parsers, text replacements,
+ * plugins, proxy and custom CSS). They replace the legacy token-dialog-*
+ * and voice-add-* names, which described removed account/voice features
+ * and whose rules were scattered across three stylesheets. */
+
+.ui-form-panel {
+  margin-left: 25px;
+  width: calc(100% - 50px);
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+.ui-form-inset {
+  margin-left: 25px;
+  margin-right: 25px;
+}
+
+.ui-form-input,
+.ui-form-textarea {
+  font-size: 13px;
+}
+
+.ui-form-input {
+  height: 30px;
+  padding: 0 10px;
+  margin-top: 9px;
+}
+
+.ui-form-textarea {
+  min-height: 100px;
+  padding: 8px 10px;
+  margin-top: 10px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.ui-form-actions {
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.ui-form-btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ui-form-submit {
+  float: right;
+}
+
+.ui-form-cancel {
+  margin-right: 5px;
+}
+
+.ui-field-hint {
+  color: var(--ui-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ui-field-hint--warning {
+  color: var(--ui-warning);
+}
+
+/* WinUI ToggleSwitch: 40x20 pill, 14px knob, accent when on. */
+.ui-switch {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 20px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--fluent-stroke-strong);
+  border-radius: 10px;
+  background: var(--fluent-control-fill);
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.ui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--fluent-text-secondary);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.ui-switch[aria-checked="true"] {
+  background-color: var(--fluent-accent);
+  border-color: var(--fluent-accent);
+}
+
+.ui-switch[aria-checked="true"]::after {
+  transform: translateX(20px);
+  background: #fff;
+}
+
+/* -------------------------------------------------------- layout & feedback */
+
+.ui-section-title {
+  margin: 0 0 10px;
+  font-family: var(--fluent-font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.ui-section-title--inset {
+  margin: 20px 0 14px 20px;
+}
+
+.setting-add-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 25px 24px;
+}
+
+.ui-panel {
+  border: 1px solid var(--fluent-stroke);
+  border-radius: var(--fluent-radius-xl);
+  background: var(--fluent-layer-2);
+  box-shadow: var(--fluent-shadow-dialog);
+}
+
+.book-missing-action {
+  margin: 0 3px;
+  color: var(--ui-danger);
+  font-size: 14px;
+}
+
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border-radius: var(--fluent-radius-sm);
+  background: var(--fluent-accent-subtle);
+  color: var(--fluent-accent);
+  font-size: 12px;
+}
+
+.ui-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 96px;
+  padding: 20px 12px;
+  box-sizing: border-box;
+  border: 1px dashed var(--fluent-control-stroke);
+  border-radius: var(--fluent-radius-lg);
+  color: var(--ui-text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.ui-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid var(--fluent-divider);
+}
+
+/* WinUI MenuFlyout: acrylic surface, 8px corners, hairline border. */
+.ui-menu {
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  padding: 4px;
+  box-sizing: border-box;
+  border: 1px solid var(--fluent-stroke);
+  border-radius: var(--fluent-radius-lg);
+  background: var(--fluent-acrylic-strong);
+  backdrop-filter: var(--fluent-acrylic-blur);
+  box-shadow: var(--fluent-shadow-flyout);
+}
+
+.ui-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: var(--fluent-radius-sm);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ui-menu-item:hover {
+  background-color: var(--fluent-control-hover);
+}
+
+.ui-menu-separator {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--fluent-divider);
+}
+
+.ui-segmented {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--fluent-control-stroke);
+  border-radius: var(--fluent-radius);
+  background: var(--fluent-control-fill);
+}
+
+.ui-segmented-item {
+  min-width: 56px;
+  height: 28px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--fluent-radius-sm);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ui-segmented-item:hover {
+  background-color: var(--fluent-control-hover);
+}
+
+.ui-segmented-item[aria-selected="true"] {
+  background-color: var(--fluent-accent);
+  color: var(--fluent-on-accent);
+}
+
+/* ---------------------------------------------------------- scrollbars
+ * One global overlay-style scrollbar for every scroll container. This is
+ * the ONLY place ::-webkit-scrollbar* may be defined: component-level
+ * rules previously fought each other (transparent thumbs that never
+ * showed up, a bare unscoped rule with no background colour letting the
+ * UA dark-scheme thumb leak through as a black block, 1px/15px oddities).
+ *
+ * The thumb uses a neutral translucent grey instead of --fluent-* tokens
+ * because scrollbars render on top of BOTH app-skinned surfaces and
+ * arbitrary reading-theme surfaces, so neither token family is
+ * guaranteed to contrast. The transparent border + background-clip
+ * keeps a 2px gutter around the thumb (Win11 overlay look) at any size.
+ * Intentional exceptions (e.g. hidden scrollbars inside tiny popup
+ * strips) live next to their component and must say why. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(127, 127, 127, 0.45);
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(127, 127, 127, 0.7);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
