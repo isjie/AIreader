@@ -2,28 +2,51 @@
 
 # AIreader
 
-A local-first ebook reader. Forked from Koodo Reader with accounts, cloud sync and membership removed — your library never leaves your machine.
+**A local-first ebook reader. Your library never leaves your machine.**
 
-English · [简体中文](./README_cn.md)　·　[How AIreader differs from Koodo Reader / AGPL notes](./DIFFERENCES.en.md)
+[English](./README.md) · [简体中文](./README_cn.md) · [How AIreader differs / AGPL notes](./DIFFERENCES.en.md)
+
+[![Version](https://img.shields.io/badge/version-2.4.9-2f81f7?style=flat-square)](https://github.com/isjie/AIreader/releases/latest)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-2f81f7?style=flat-square)](./LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%20x64-2f81f7?style=flat-square)](https://github.com/isjie/AIreader/releases/latest)
+[![CI](https://github.com/isjie/AIreader/actions/workflows/ci.yml/badge.svg?style=flat-square)](https://github.com/isjie/AIreader/actions/workflows/ci.yml)
 
 </div>
 
-## What it is
+> [!NOTE]
+> Forked from [Koodo Reader](https://github.com/troyeguo/koodo-reader) with accounts, cloud sync and membership removed. This repository contains the desktop source only — no mobile app and no hosted web service.
+
+---
+
+## Contents
+
+1. [Overview](#1-overview)
+2. [Get the app](#2-get-the-app)
+3. [Screenshots](#3-screenshots)
+4. [Features](#4-features)
+5. [Privacy](#5-privacy)
+6. [Build from source](#6-build-from-source)
+7. [License & upstream](#7-license--upstream)
+
+---
+
+## 1. Overview
 
 AIreader keeps your library on your own disk. Add a local folder, scan it, and browse directories level by level — just like a file manager. It also includes notes, highlights, typography controls, system fonts, AI translation and text-to-speech.
 
-This repository contains the desktop source only. Mobile apps and hosted web services are not included.
+## 2. Get the app
 
-## Download the packaged app
+> [!TIP]
+> **Don't want to build from source?** Download the Windows x64 portable build, unzip it and run. No installer, no registry writes.
 
-Don't want to build from source? Grab the Windows x64 portable build — unzip and run, no installer:
+| Channel | Link | Notes |
+|:---|:---|:---|
+| GitHub Releases | [Latest release](https://github.com/isjie/AIreader/releases/latest) | Download the `AIreader-x.x.x-x64-Portable.zip` asset |
+| Quark Cloud Drive | <https://pan.quark.cn/s/619f26615250> | Use this mirror if GitHub downloads are slow |
 
-- **GitHub Releases**: [Download the latest zip](https://github.com/isjie/AIreader/releases/latest) (then download the `AIreader-x.x.x-x64-Portable.zip` asset)
-- **Quark Cloud Drive** (use this if GitHub downloads are slow): https://pan.quark.cn/s/619f26615250
+Unzip and double-click `AIreader.exe`. Books, notes and settings stay in your local user directory.
 
-Unzip and double-click `AIreader.exe`. The portable build writes nothing to the registry; books, notes and settings stay in your local user directory.
-
-## Screenshots
+## 3. Screenshots
 
 <table align="center" width="100%">
   <tr>
@@ -40,23 +63,28 @@ Unzip and double-click `AIreader.exe`. The portable build writes nothing to the 
   </tr>
 </table>
 
-## Features
+## 4. Features
 
-- **Local library**: import by adding a local folder and scanning it; browse directories level by level, with recent books, favorites and reading-status filters.
-- **Formats**: EPUB, PDF, Kindle (AZW3 / MOBI / AZW), TXT, comics (CBZ / CBR / CBT / CB7), PPTX, OFD, FB2, HTML, DOCX and more.
-- **Notes & highlights**: manage and export notes and highlights, filter by tag.
-- **Typography & fonts**: font size, line and paragraph spacing, background and text colors, vertical layout, double-page / single-page / scroll modes. Reading fonts come from your system — no bundled font files.
-- **AI features**: supply your own model API and key in settings to enable AI translation, summarization and dictionary lookup. A free Microsoft translation endpoint is also available.
-- **Plugins & dictionaries**: built-in translation and dictionary plugins, with support for external MDX dictionaries and custom plugins.
+| Area | What you get |
+|:---|:---|
+| Library | Import by adding a local folder and scanning it; browse directories level by level, with recent books, favorites and reading-status filters |
+| Formats | EPUB, PDF, Kindle (AZW3 / MOBI / AZW), TXT, comics (CBZ / CBR / CBT / CB7), PPTX, OFD, FB2, HTML, DOCX and more |
+| Notes | Manage and export notes and highlights, filter by tag |
+| Typography | Font size, line / paragraph spacing, background and text colors, vertical layout, double-page / single-page / scroll modes. Reading fonts come from your system — no bundled font files |
+| AI | Supply your own model API and key in settings for AI translation, summarization and dictionary lookup. A free Microsoft translation endpoint is also available |
+| Plugins | Built-in translation and dictionary plugins, with support for external MDX dictionaries and custom plugins |
 
-## Privacy
+## 5. Privacy
 
 - No accounts, no cloud sync, no membership checks. Books, notes and settings all stay local.
 - No third-party trackers.
 - AI features only contact the provider you configure with your own API key; translation uses Microsoft's free public endpoint.
 - See [LICENSE](./LICENSE) for the full terms (AGPL-3.0).
 
-## Run from source
+> [!IMPORTANT]
+> For the exact data boundaries and a full account of what was kept, removed or reworked, see [DIFFERENCES.en.md](./DIFFERENCES.en.md).
+
+## 6. Build from source
 
 Requires Node.js ≥ 22.12 and Yarn.
 
@@ -81,15 +109,15 @@ yarn build
 yarn electron-builder --win --x64
 ```
 
-## License & upstream
+## 7. License & upstream
 
 Based on [Koodo Reader](https://github.com/troyeguo/koodo-reader) and distributed under the **GNU Affero General Public License v3.0**. The full text is [LICENSE](./LICENSE); the AGPL-3.0 tab on GitHub comes from that file.
 
-Modification notice (AGPL §5(a)): accounts, membership, cloud sync and upstream online services were removed in favour of a local folder library and user-configured AI. Dates: 2026-11-27 to 2026-12-01. Modifier: isjie. Modified source: <https://github.com/isjie/AIreader>.
+> [!IMPORTANT]
+> **Modification notice (AGPL §5(a))**  
+> Accounts, membership, cloud sync and upstream online services were removed in favour of a local folder library and user-configured AI. Dates: 2026-11-27 to 2026-12-01. Modifier: isjie. Modified source: <https://github.com/isjie/AIreader>.
 
 - Binary distribution must include the corresponding source; derivative works must stay under AGPL-3.0 and be marked as modified.
 - If you offer a network service built from this code, users interacting with it must be able to obtain the source (§13).
 - No extra restrictions may be added (§10). Selling is allowed, but not as closed-source software.
 - Koodo Reader's name and logo are upstream trademarks; this project is AIreader and is not an official Koodo Reader release.
-
-For the full kept / removed / changed feature list and the reasoning behind it, see [DIFFERENCES.en.md](./DIFFERENCES.en.md).
