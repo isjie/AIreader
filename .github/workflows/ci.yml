@@ -13,9 +13,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: yarn
       - name: Install dependencies
-        run: npm install --ignore-scripts
+        # Frozen lockfile keeps dependency versions identical to the developer
+        # machine. --ignore-scripts skips electron-builder's native rebuild,
+        # which CI does not need (only typecheck + unit tests run here).
+        run: yarn install --frozen-lockfile --ignore-scripts
+      - name: Restore esbuild binary
+        # vitest needs esbuild's platform binary, installed by its own script.
+        run: node node_modules/esbuild/install.js
       - name: Typecheck
-        run: npm run typecheck
+        run: yarn typecheck
       - name: Unit tests
-        run: npm test
+        run: yarn test

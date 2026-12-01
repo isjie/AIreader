@@ -43,7 +43,7 @@ portable-run*.log
 tc*.log
 
 # generated / vendored libraries (restored via postinstall)
-yarn.lock
+# yarn.lock is committed on purpose: CI uses --frozen-lockfile for reproducible installs.
 kookit-extra.js
 kookit-extra.mjs
 kookit-extra-browser.js
