@@ -1,6 +1,6 @@
 # AIreader
 
-[English](./README.md) · [简体中文](./README_cn.md) · हिन्दी
+[English](./README_en.md) · [简体中文](./README.md) · हिन्दी
 
 This translation is not yet up to date. Please refer to the English or Simplified Chinese README for current features, build instructions and license information.
 

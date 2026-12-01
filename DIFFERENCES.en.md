@@ -28,11 +28,12 @@
 5. [Difference overview](#5-difference-overview)
 6. [What was removed, and why](#6-what-was-removed-and-why)
 7. [What was changed, and why](#7-what-was-changed-and-why)
-8. [What was added](#8-what-was-added)
-9. [Data boundaries](#9-data-boundaries)
-10. [Migration guide](#10-migration-guide)
-11. [Verify it yourself](#11-verify-it-yourself)
-12. [References](#12-references)
+8. [Windows 11-inspired theme and interaction](#8-windows-11-inspired-theme-and-interaction)
+9. [What was added](#9-what-was-added)
+10. [Data boundaries](#10-data-boundaries)
+11. [Migration guide](#11-migration-guide)
+12. [Verify it yourself](#12-verify-it-yourself)
+13. [References](#13-references)
 
 ---
 
@@ -103,6 +104,7 @@ AGPL governs copyright, not trademarks. Koodo Reader's name and logo belong to u
 | AI | User-configured models | "Settings → AI Service" accepts any OpenAI-compatible endpoint (including domestic providers and local Ollama); the key stays local |
 | Speech | System TTS | Uses installed voices; no quota or upstream service |
 | OCR | Paddle OCR / Tesseract | Local recognition; the Paddle model base URL comes from the local `paddleModelBaseUrl` setting and fails explicitly when unset |
+| Appearance | Windows 11 Fluent theme | Mica / acrylic materials, light and dark themes, custom accent, unified radius and layering — see section 8 |
 | Appearance | System fonts only | No font files bundled |
 | Plugins | Plugin marketplace, dictionary category, external / custom MDX dictionaries | No separate dictionary settings page; dictionary features live in the plugin page and lookup popup |
 | Privacy | Local password lock, local import / export, reading stats | Independent of any account |
@@ -168,7 +170,27 @@ AGPL governs copyright, not trademarks. Koodo Reader's name and logo belong to u
 | Progress label | 0 progress renders as `0.00%`, not "New" | The translated string meant "create new", unrelated to reading progress |
 | Network policy | Only upstream domains are isolated; everything else follows user settings | Makes self-hosted endpoints and self-supplied keys actually work while keeping zero upstream calls |
 
-## 8. What was added
+## 8. Windows 11-inspired theme and interaction
+
+AIreader replaces upstream hard-coded colors and sizes with a Fluent 2 design token system, bringing the interface and interaction in line with Windows 11 design conventions.
+
+| Area | Implementation | Result |
+|:---|:---|:---|
+| Design tokens | `src/assets/styles/ui.css` is the single source: `--fluent-*` palette primitives plus `--ui-*` and legacy semantic aliases | Pages no longer declare their own color variables or hard-code hex values |
+| Light / dark | `data-theme` switches themes; the accent color is injected through the single `--accent-rgb` variable | One switch updates every surface; light and dark cannot drift apart |
+| Material and depth | Mica app background, acrylic controls, four radius levels and separate shadows for cards / flyouts / dialogs | Windows 11 depth without stacking expensive visual filters |
+| Window chrome | The manager window uses Window Controls Overlay with the app menu in the title bar; reader windows stay frameless with in-app controls | Title bar matches content; dialogs never slide under the system caption buttons |
+| Stacking order | Unified `--z-content` → `--z-page-chrome` → `--z-overlay-mask` → `--z-dialog` → `--z-tooltip`; `--dialog-safe-top` reserves the window-chrome strip | Fixes settings dialogs being covered by the top bar or page controls |
+| Layout anchors | `--sidebar-width: 190px`, `--sidebar-rail-width: 70px`, `--content-gutter: 12px`, shared by command bar, breadcrumbs and list containers | Removes the 30 px phantom gap on the left and inconsistent insets |
+| List visuals | Folder rows and book rows share one set of row-geometry variables and Fluent hover material; folder placeholders use the same card size as books in cover view | Both entry types align and speak the same visual language |
+| Narrow windows | Reader toolbar steps down at 640 / 520 / 460 px; optional icons are hidden as a group rather than clipped | Buttons never overlap at small widths; core actions stay available |
+| Scan feedback | Scanning shows a progress toast with the current file and completed count | First import into an empty library no longer looks unresponsive |
+| System fonts | UI and reading text use Segoe UI Variable / installed system fonts; no font files are bundled | Matches the system look and keeps the package smaller |
+
+> [!NOTE]
+> Themes only affect appearance — reading engine behavior is unchanged. Custom accent colors and dark mode still work.
+
+## 9. What was added
 
 - **User-configured AI**: "Settings → AI Service", 35 built-in providers plus any OpenAI-compatible endpoint (for example `http://localhost:11434/v1`). Keys are stored locally.
 - **Folder library and one-click registration**: the library is organized by disk directory, with uncatalogued folders offered for registration after a scan.
@@ -176,7 +198,7 @@ AGPL governs copyright, not trademarks. Koodo Reader's name and logo belong to u
 - **Real download path**: Windows x64 portable zip published automatically through GitHub Releases, with a cloud-drive mirror in the README.
 - **Lightweight CI**: typecheck and unit tests only, using `yarn --frozen-lockfile` for reproducible dependencies.
 
-## 9. Data boundaries
+## 10. Data boundaries
 
 | Data | Stored | Leaves the machine? |
 |:---|:---|:---:|
@@ -188,7 +210,7 @@ AGPL governs copyright, not trademarks. Koodo Reader's name and logo belong to u
 
 No analytics, telemetry or update callbacks.
 
-## 10. Migration guide
+## 11. Migration guide
 
 > [!WARNING]
 > Review the following five points before switching from Koodo Reader to avoid surprises.
@@ -199,7 +221,7 @@ No analytics, telemetry or update callbacks.
 4. Drag & drop and URL import are gone — place files in a registered folder and scan.
 5. Official online translation / AI / voice / OCR are unavailable; use Microsoft free translation or your own model.
 
-## 11. Verify it yourself
+## 12. Verify it yourself
 
 ```bash
 yarn typecheck
@@ -209,7 +231,7 @@ yarn build
 
 Then start the app offline: the library, reading, notes, speech and lookup should work; settings should contain no account, sync, dictionary or proxy page; and AI requests should go only to endpoints you configured.
 
-## 12. References
+## 13. References
 
 - Upstream: <https://github.com/troyeguo/koodo-reader>
 - Source and releases: <https://github.com/isjie/AIreader>
