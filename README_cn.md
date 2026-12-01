@@ -14,6 +14,15 @@ AIreader 把书库放在你自己的磁盘上。通过「添加本地文件夹 �
 
 仓库只包含桌面版源码，不含移动端与网页托管服务。
 
+## 下载打包好的程序
+
+不想从源码构建？直接下载 Windows x64 绿色版，解压即可运行，无需安装：
+
+- **GitHub Releases**：[下载最新版 zip](https://github.com/isjie/AIreader/releases/latest)（打开页面后下载 `AIreader-x.x.x-x64-Portable.zip` 资产）
+- **夸克网盘**（GitHub 下载慢时可用）：https://pan.quark.cn/s/619f26615250
+
+解压后双击 `AIreader.exe` 启动。绿色版不写注册表，书籍、笔记与设置都保存在本地用户目录。
+
 ## 界面预览
 
 <table align="center" width="100%">

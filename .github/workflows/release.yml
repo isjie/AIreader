@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: yarn
+
+      - name: Install dependencies
+        # Electron native modules must actually be built for the packaged app.
+        run: yarn install --frozen-lockfile
+
+      - name: Build frontend
+        run: yarn build
+
+      - name: Package Windows x64 portable app
+        run: yarn electron-builder --win --x64 --dir
+
+      - name: Zip portable app
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          # electron-builder --dir emits dist/win-unpacked for the win target.
+          $appDir = "dist/win-unpacked"
+          if (-not (Test-Path -LiteralPath $appDir)) {
+            throw "Packaged app directory not found at $appDir"
+          }
+          $exe = Get-ChildItem -LiteralPath $appDir -Filter "AIreader.exe" -File
+          if (-not $exe) {
+            throw "AIreader.exe missing from packaged app"
+          }
+          $zip = "AIreader-$version-x64-Portable.zip"
+          Compress-Archive -Path "$appDir/*" -DestinationPath $zip -CompressionLevel Optimal
+          if (-not (Test-Path -LiteralPath $zip)) {
+            throw "Zip was not created"
+          }
+          "ASSET=$zip" >> $env:GITHUB_ENV
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.ASSET }}
+          generate_release_notes: true
+          draft: false
+          prerelease: false

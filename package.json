@@ -153,8 +153,8 @@
     },
     "publish": {
       "provider": "github",
-      "repo": "aireader",
-      "owner": "aireader"
+      "owner": "isjie",
+      "repo": "AIreader"
     },
     "buildDependenciesFromSource": false,
     "nodeGypRebuild": false,

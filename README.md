@@ -14,6 +14,15 @@ AIreader keeps your library on your own disk. Add a local folder, scan it, and b
 
 This repository contains the desktop source only. Mobile apps and hosted web services are not included.
 
+## Download the packaged app
+
+Don't want to build from source? Grab the Windows x64 portable build — unzip and run, no installer:
+
+- **GitHub Releases**: [Download the latest zip](https://github.com/isjie/AIreader/releases/latest) (then download the `AIreader-x.x.x-x64-Portable.zip` asset)
+- **Quark Cloud Drive** (use this if GitHub downloads are slow): https://pan.quark.cn/s/619f26615250
+
+Unzip and double-click `AIreader.exe`. The portable build writes nothing to the registry; books, notes and settings stay in your local user directory.
+
 ## Screenshots
 
 <table align="center" width="100%">
