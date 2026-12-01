@@ -74,6 +74,7 @@ Unzip and double-click `AIreader.exe`. Books, notes and settings stay in your lo
 | Notes | Manage and export notes and highlights, filter by tag |
 | Typography | Font size, line / paragraph spacing, background and text colors, vertical layout, double-page / single-page / scroll modes. Reading fonts come from your system — no bundled font files |
 | Interface | Windows 11 Fluent styling: Mica / acrylic materials, light and dark themes with a custom accent, unified radius and elevation, Window Controls Overlay, responsive narrow-window layout |
+| Metadata | Paste a Douban book URL or bare ID while editing a book to fetch title, author, publisher, ISBN, page count, description and cover. Applied only after confirmation; the domain whitelist is enforced in the main process |
 | AI | Supply your own model API and key in settings for AI translation, summarization and dictionary lookup. A free Microsoft translation endpoint is also available |
 | Plugins | Built-in translation and dictionary plugins, with support for external MDX dictionaries and custom plugins |
 
@@ -86,7 +87,7 @@ The following capabilities exist in upstream Koodo Reader but have been removed 
 | Accounts & membership | Login / registration, OAuth, redeem codes, Pro subscription, account settings page | No account needed; every local feature works directly |
 | Paywall | Pro upgrade dialogs, trial / renewal notices, TTS quota purchases, `Please upgrade to Pro` gates | No gates |
 | Cloud sync | 17 cloud / network drives, WebDAV, S3, sync settings page | No sync; the library comes from local folder scans |
-| Official online services | Online translation, AI assistant / dictionary / voice / OCR, metadata service | Microsoft free translation endpoint + user-configured models |
+| Official online services | Online translation, AI assistant / dictionary / voice / OCR, **official** metadata service | Microsoft free translation endpoint + user-configured models + Douban metadata (user pastes the link) |
 | Server & egress | OPDS server, Discord RPC, network proxy settings, in-app updater | None; releases go through Releases / cloud drive |
 | Network patch | Forced DNS mapping for upstream domains and calls to those domains | Removed — zero upstream calls |
 | Redundant import paths | Single-file import, drag & drop, URL import, auto-import dialog | "Add local folder + scan" only |
@@ -104,6 +105,7 @@ The following capabilities exist in upstream Koodo Reader but have been removed 
 - No accounts, no cloud sync, no membership checks. Books, notes and settings all stay local.
 - No third-party trackers.
 - AI features only contact the provider you configure with your own API key; translation uses Microsoft's free public endpoint.
+- Douban is contacted only when you paste a book link and confirm the fetch. Your library and notes are never uploaded.
 - See [LICENSE](./LICENSE) for the full terms (AGPL-3.0).
 
 > [!IMPORTANT]

@@ -53,7 +53,7 @@ The project does **not** include a mobile app, a hosted web service, or anything
 | Local first | Library, notes and settings all live on the user's disk; no account, no cloud, no telemetry |
 | Single entry point | Import is only "add a local folder + scan", avoiding inconsistent state from multiple dedup rules |
 | Path is identity | A book is identified by its absolute path; identical content at different paths is stored separately |
-| Minimal egress | Upstream domains are isolated; only the Microsoft free translation endpoint and user-configured AI remain |
+| Minimal egress | Upstream domains are isolated; only the Microsoft free translation endpoint, user-triggered Douban lookup and user-configured AI remain |
 | System native | System fonts and system TTS are used; fonts and dictionaries are not bundled |
 
 ## 3. AGPL-3.0 and modification notice
@@ -101,6 +101,7 @@ AGPL governs copyright, not trademarks. Koodo Reader's name and logo belong to u
 | Reading | Typography | Font size, line / paragraph spacing, colors, vertical layout, single / double-page / scroll modes, responsive toolbar |
 | Notes | Notes and highlights | Tag filtering and export; no blank frame when switching from the book list |
 | Translation | Microsoft free translation endpoint | No API key required |
+| Metadata | Fetch book metadata from Douban | "Edit book → Get metadata from Douban": paste a book URL or bare ID, then apply it only after confirming. Fetches only `book.douban.com` and `.doubanio.com` images; never overwrites existing fields automatically |
 | AI | User-configured models | "Settings → AI Service" accepts any OpenAI-compatible endpoint (including domestic providers and local Ollama); the key stays local |
 | Speech | System TTS | Uses installed voices; no quota or upstream service |
 | OCR | Paddle OCR / Tesseract | Local recognition; the Paddle model base URL comes from the local `paddleModelBaseUrl` setting and fails explicitly when unset |
@@ -118,7 +119,7 @@ AGPL governs copyright, not trademarks. Koodo Reader's name and logo belong to u
 | Organization | Flat list, sortable | Real directory hierarchy, path as identity | Reworked |
 | Identity | Content md5 | Absolute file path | Reworked |
 | Sync | Cloud, WebDAV, S3, many drives | None | Removed |
-| Online services | Official translation, AI assistant / dictionary / voice / OCR, metadata | User-configured AI + Microsoft free translation | Replaced |
+| Online services | Official translation, AI assistant / dictionary / voice / OCR, official metadata service | User-configured AI + Microsoft free translation + Douban metadata (user pastes the link) | Replaced |
 | Fonts | Bundled | System fonts | Removed |
 | Dictionaries | 11 bundled MDX files | User imports their own | Removed |
 | Updates | In-app updater | Releases / cloud drive download | Removed |
@@ -141,7 +142,7 @@ AGPL governs copyright, not trademarks. Koodo Reader's name and logo belong to u
 - **Reason**: these services need accounts and upstream infrastructure. We neither run them nor want book lists, notes and device information leaving the machine. A local-only model makes "works offline, data stays put" verifiable.
 
 > [!NOTE]
-> The only built-in outbound request is the **Microsoft free translation endpoint** `edge.microsoft.com/translate/translatetext`. AI requests are sent only after you supply your own key, and only to the provider you configured.
+> There are two built-in outbound requests: the **Microsoft free translation endpoint** `edge.microsoft.com/translate/translatetext` (triggered by word translation), and the **Douban book page and image CDN** (only when you paste a Douban link and confirm the fetch). AI requests are sent only after you supply your own key, and only to the provider you configured. Douban fetching enforces HTTPS and a domain whitelist (`book.douban.com` / `*.doubanio.com`) in the main process, sends the source-page Referer, and applies a 15-second timeout, at most 5 redirects and a 12 MB size cap; redirects outside the whitelist are rejected.
 
 ### 6.3 Redundant entry points
 
@@ -195,6 +196,7 @@ AIreader replaces upstream hard-coded colors and sizes with a Fluent 2 design to
 - **User-configured AI**: "Settings → AI Service", 35 built-in providers plus any OpenAI-compatible endpoint (for example `http://localhost:11434/v1`). Keys are stored locally.
 - **Folder library and one-click registration**: the library is organized by disk directory, with uncatalogued folders offered for registration after a scan.
 - **Recent reading sidebar**: books still on disk, ordered by reading time.
+- **Douban metadata lookup**: "Edit book → Get metadata from Douban" accepts full URLs, protocol-less URLs and bare IDs. It parses title, author, publisher, publication date, ISBN, page count, description and cover, and applies them only after confirmation. Domain whitelist and Referer are enforced in the main process; the parser is a pure function covered by unit tests.
 - **Real download path**: Windows x64 portable zip published automatically through GitHub Releases, with a cloud-drive mirror in the README.
 - **Lightweight CI**: typecheck and unit tests only, using `yarn --frozen-lockfile` for reproducible dependencies.
 
@@ -206,6 +208,7 @@ AIreader replaces upstream hard-coded colors and sizes with a Fluent 2 design to
 | Notes, highlights, bookmarks, tags | Local database | No |
 | Settings, API keys | Local configuration | No (keys go only to the provider you chose) |
 | Selected text for translation | Sent to the Microsoft free endpoint | Yes |
+| Douban link and cover | Sent to Douban book pages / image CDN only after you paste a link and confirm | Yes |
 | AI dictionary / assistant content | Sent only to your configured provider | Yes |
 
 No analytics, telemetry or update callbacks.
