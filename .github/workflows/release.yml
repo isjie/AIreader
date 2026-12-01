@@ -27,7 +27,9 @@ jobs:
         run: yarn build
 
       - name: Package Windows x64 portable app
-        run: yarn electron-builder --win --x64 --dir
+        # Let action-gh-release own publishing; electron-builder must not
+        # auto-publish when it detects a tag push on CI.
+        run: yarn electron-builder --win --x64 --dir --publish never
 
       - name: Zip portable app
         shell: pwsh
